@@ -67,11 +67,10 @@ class ClickupReader:
         return obj
 
     def get_nested_pages(self, doc, root_dir) -> list:
-        if 'pages' in doc:
-            for page in doc.get('pages', []):
+        if "pages" in doc:
+            for page in doc.get("pages", []):
                 self.get_nested_pages(page, root_dir=f"{root_dir}{doc['id']}/pages/")
         else:
-
             # return [self.get_page_data(doc, root_dir)]
             self.pages.append(self.get_page_data(doc, root_dir))
             # nested_pages.append(self.get_page_data(doc, root_dir))
