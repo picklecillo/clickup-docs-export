@@ -13,7 +13,7 @@ def export():
     pages = clickup_reader.pages
 
     # TODO: move to export param
-    root_dir = "export/md/"
+    root_dir = "tmp/export/"
 
     writer = LocalWriter(root_dir=root_dir)
     writer.write(pages)
