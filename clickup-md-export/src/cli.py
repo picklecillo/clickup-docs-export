@@ -1,15 +1,23 @@
-from clickup.clickup_client import ClickupClient
+from clickup.clickup_reader import ClickupReader
+from settings.config import Config
+from writer.local_writer import LocalWriter
 
 
-def main():
+def export():
     print("Hello from clickup_export!")
 
-    # TODO: get workspaces?
+    clickup_reader = ClickupReader(workspace_id=Config.workspace_id)
 
-    clickup_client = ClickupClient()
+    clickup_reader.read_all_pages()
 
-    clickup_client.export()
+    pages = clickup_reader.pages
+
+    # TODO: move to export param
+    root_dir = "export/md/"
+
+    writer = LocalWriter(root_dir=root_dir)
+    writer.write(pages)
 
 
 if __name__ == "__main__":
-    main()
+    export()

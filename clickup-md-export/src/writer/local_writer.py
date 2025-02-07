@@ -1,29 +1,37 @@
 import json
 import os
 
-from writer.utils import setup_dir
+from writer.utils import ensure_path_dirs_exist
 
 
 class LocalWriter:
-    def write_page(self, page_data, path):
-        setup_dir(path)
+    root_dir = '.'
 
-        file_path = os.path.join(path, f"{page_data['id']}.md")
-        print(f"on page {page_data.get('name', '')}, path: {file_path}")
+    def __init__(self, root_dir, **_):
+        current_dir = os.path.abspath(os.path.curdir)
+        self.root_dir = os.path.join(current_dir, root_dir)
+
+        ensure_path_dirs_exist(self.root_dir)
+
+    def _write_file(self, path, filename, content):
+        ensure_path_dirs_exist(path)
+
+        file_path = os.path.join(path, filename)
+        print(f"will write to {file_path}")
+        # print(f"on page {content.get('name', '')}, path: {file_path}")
 
         with open(file_path, "w", encoding="utf-8") as file:
-            file.write(json.dumps(page_data["content"], indent=4, ensure_ascii=False))
+            file.write(json.dumps(content, indent=4, ensure_ascii=False))
 
-    def write_docs(self, doc: dict, root_folder_path="./export/md/"):
-        print(f"write_docs for root folder: {root_folder_path}")
-        doc_path = os.path.join(root_folder_path, doc["id"])
+    def flattened_write(self, doc: list, root_dir: str):
 
-        if doc.get("content"):
-            print(f"content: {doc['content']}")
-            self.write_page(doc, doc_path)
+        abs_root = os.path.abspath(root_dir)
+        abs_path = os.path.join(abs_root, doc["path"])
 
-        if "pages" in doc:
-            nested_pages_path = os.path.join(doc_path, "pages")
+        doc_filename = f'{doc["id"]}.md'
 
-            for page in doc["pages"]:
-                self.write_docs(page, root_folder_path=nested_pages_path)
+        self._write_file(abs_path, doc_filename, doc["content"])
+
+    def write(self, pages: list):
+        for page in pages:
+            self.flattened_write(page, self.root_dir)

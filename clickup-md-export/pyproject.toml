@@ -10,18 +10,22 @@ dependencies = [
 ]
 
 [project.scripts]
-export = "cli:main"
+export = "cli:export"
 
 [dependency-groups]
 dev = [
     "ipdb>=0.13.13",
     "pylint>=3.3.3",
+    "pytest>=8.3.4",
+    "pytest-vcr>=1.0.2",
     "ruff>=0.8.6",
 ]
 
 [tool.uv]
 package = true
 
+
+# LINT + FORMAT
 [tool.ruff]
 fix = true
 
@@ -79,3 +83,10 @@ disable = [
    "missing-function-docstring",
    "too-few-public-methods",
 ]
+
+# TEST CONFIG
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+# addopts = "-ra -q"
