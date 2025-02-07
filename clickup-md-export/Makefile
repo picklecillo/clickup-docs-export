@@ -1,7 +1,7 @@
 .PHONY: install
 
 install: ## Install project
-	@echo "Installing project for development"
+	@echo "Installing project for development..."
 	@uv sync
 # 	@uv run pre-commit install
 
@@ -14,9 +14,13 @@ install: ## Install project
 # 	@echo "🚀 Static type checking: Running mypy"
 # 	@uv run mypy
 
+export: ## export workspace docs
+	@echo "Exporting workspace docs..."
+	@uv run export
+
 .PHONY: test
 test: ## Test the code with pytest
-	@echo "Testing code: Running pytest"
+	@echo "Testing code: Running pytest..."
 	@uv run pytest
 # 	@uv run python -m pytest --cov --cov-config=pyproject.toml --cov-report=xml
 
