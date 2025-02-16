@@ -1,5 +1,6 @@
 import os
 
+from clickup.pages import Page
 from writer.utils import ensure_path_dirs_exist
 
 
@@ -23,14 +24,14 @@ class LocalWriter:
         with open(file_path, "w", encoding="utf-8") as file:
             file.write(formatted_content)
 
-    def flattened_write(self, doc: list, root_dir: str):
+    def _write_page(self, doc: Page, root_dir: str):
         abs_root = os.path.abspath(root_dir)
-        abs_path = os.path.join(abs_root, doc["path"])
+        abs_path = os.path.join(abs_root, doc.path)
 
-        doc_filename = f"{doc['id']}.md"
+        doc_filename = f"{doc.id}.md"
 
-        self._write_file(abs_path, doc_filename, doc["content"])
+        self._write_file(abs_path, doc_filename, doc.content)
 
-    def write(self, pages: list):
-        for page in pages:
-            self.flattened_write(page, self.root_dir)
+    def write(self, pages: dict):
+        for _, page in pages.items():
+            self._write_page(page, self.root_dir)
