@@ -1,5 +1,7 @@
 import os
 
+from mdutils.mdutils import MdUtils
+
 from clickup.pages import Page
 from writer.utils import ensure_path_dirs_exist
 
@@ -13,24 +15,28 @@ class LocalWriter:
 
         ensure_path_dirs_exist(self.root_dir)
 
-    def _write_file(self, path, filename, content):
-        ensure_path_dirs_exist(path)
-
-        file_path = os.path.join(path, filename)
-        print(f"will write to {file_path}")
-
-        formatted_content = f"{content.strip()}\n"
-
-        with open(file_path, "w", encoding="utf-8") as file:
-            file.write(formatted_content)
-
     def _write_page(self, doc: Page, root_dir: str):
         abs_root = os.path.abspath(root_dir)
         abs_path = os.path.join(abs_root, doc.path)
 
-        doc_filename = f"{doc.id}.md"
+        file_path = os.path.join(abs_path, doc.id)
 
-        self._write_file(abs_path, doc_filename, doc.content)
+        md_page = MdUtils(file_name=file_path, title=doc.title)
+
+        if doc.pages:
+            md_page.new_header(level=1, title="Subpages", add_table_of_contents="n")
+
+            subpages = [
+                f"[{page['id']}](./{page['id']}/{page['id']}.md)" for page in doc.pages
+            ]
+
+            md_page.new_list(items=subpages, marked_with="*")
+            md_page.new_line()
+        md_page.write(doc.content)
+
+        ensure_path_dirs_exist(abs_path)
+
+        md_page.create_md_file()
 
     def write(self, pages: dict):
         for _, page in pages.items():
