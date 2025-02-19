@@ -14,7 +14,7 @@ install: ## Install project
 # 	@echo "🚀 Static type checking: Running mypy"
 # 	@uv run mypy
 
-export: ## export workspace docs
+export: ## Export ClickUp workspace docs
 	@echo "Exporting workspace docs..."
 	@uv run export
 
