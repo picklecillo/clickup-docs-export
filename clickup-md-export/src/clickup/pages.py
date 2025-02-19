@@ -14,7 +14,7 @@ class Page:
         return Page(
             id=page_data["id"],
             path=f"{parent_dir}{page_data['id']}",
-            title=page_data["name"],
+            title=page_data["name"] or "Untitled",
             content=page_data.get("content"),
             pages=page_data.get("pages"),
         )
