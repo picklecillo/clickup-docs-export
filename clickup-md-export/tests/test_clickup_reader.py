@@ -10,4 +10,6 @@ def test_reader_default_params_ok():
 
     reader.read_all_pages()
 
-    assert len(reader.pages) == 6
+    leaf_pages = 6
+    intermediate_pages = 6
+    assert len(reader.pages) == leaf_pages + intermediate_pages
