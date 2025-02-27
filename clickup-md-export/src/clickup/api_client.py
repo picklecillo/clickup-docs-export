@@ -30,7 +30,7 @@ class ClickupAPIClient:
         response = self._get(url)
 
         # TODO: go thru following result pages ("next_cursor" key)
-        # print(response.text)
+
         return response.json()
 
     def get_doc_pages(self, doc_id: str) -> dict:
@@ -38,11 +38,8 @@ class ClickupAPIClient:
         url = Endpoints.get_doc_pages.format(doc_id=doc_id)
 
         response = self._get(url)
-        # print(response.text)
 
-        response_data = response.json()
-
-        return response_data
+        return response.json()
 
     def get_doc(self, doc_id: str) -> dict:
         print(f"Getting doc {doc_id}")
@@ -50,5 +47,4 @@ class ClickupAPIClient:
 
         response = self._get(url)
 
-        # print(responise.text)
         return response.json()
