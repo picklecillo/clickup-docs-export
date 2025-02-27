@@ -21,7 +21,7 @@ class ClickupReader:
     def _get_doc_pages(self, doc_id):
         return self.api_client.get_doc_pages(doc_id)
 
-    def _get_nested_pages(self, doc, root_dir) -> list:
+    def _get_nested_pages(self, doc, root_dir):
         doc_path = f"{root_dir}{doc['id']}"
 
         if "pages" in doc:
@@ -30,7 +30,7 @@ class ClickupReader:
 
         self.pages[doc_path] = Page.from_data(page_data=doc, parent_dir=root_dir)
 
-    def read_all_pages(self) -> list:
+    def read_all_pages(self):
         root_docs = self.get_root_docs()
 
         for doc in root_docs:
