@@ -14,36 +14,41 @@ class ClickupAPIClient:
     * no data classes here
     """
 
-    @classmethod
-    def search_docs(cls, workspace_id: str):
+    config = None
+
+    def __init__(self):
+        self.config = Config()
+
+    def _get(self, url: str) -> requests.Response:
+        return requests.get(url, headers=self.config.headers, timeout=10)
+
+    def search_docs(self, workspace_id: str):
         print(f"Getting docs from workspace {workspace_id}")
 
         url = Endpoints.search_docs
 
-        response = requests.get(url, headers=Config.headers, timeout=10)
+        response = self._get(url)
 
         # TODO: go thru following result pages ("next_cursor" key)
         # print(response.text)
         return response.json()
 
-    @classmethod
-    def get_doc_pages(cls, doc_id: str):
+    def get_doc_pages(self, doc_id: str):
         print(f"get doc pages for doc {doc_id}")
         url = Endpoints.get_doc_pages.format(doc_id=doc_id)
 
-        response = requests.get(url, headers=Config.headers, timeout=10)
+        response = self._get(url)
         # print(response.text)
 
         response_data = response.json()
 
         return response_data
 
-    @classmethod
-    def get_doc(cls, doc_id):
+    def get_doc(self, doc_id):
         print(f"Getting doc {doc_id}")
         url = Endpoints.get_doc.format(doc_id=doc_id)
 
-        response = requests.get(url, headers=Config.headers, timeout=10)
+        response = self._get(url)
 
         # print(responise.text)
         return response.json()

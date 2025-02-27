@@ -4,19 +4,17 @@ from writer.local_writer import LocalWriter
 
 
 def export():
-    print("Hello from clickup_export!")
+    config = Config()
 
-    clickup_reader = ClickupReader(workspace_id=Config.workspace_id)
+    print(f"Running Clickup docs export for workspace {config.workspace_id}")
 
+    clickup_reader = ClickupReader(workspace_id=config.workspace_id)
     clickup_reader.read_all_pages()
 
-    pages = clickup_reader.pages
-
-    # TODO: move to export param
-    root_dir = "tmp/export/"
+    root_dir = config.default_export_dir
 
     writer = LocalWriter(root_dir=root_dir)
-    writer.write(pages)
+    writer.write(clickup_reader.pages)
 
 
 if __name__ == "__main__":
