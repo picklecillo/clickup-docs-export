@@ -38,7 +38,7 @@ class ClickupReader:
             root_doc_pages = self.api_client.get_doc_pages(doc["id"])
 
             for root_page in root_doc_pages:
-                self._get_nested_pages(root_page, root_dir="./")
+                self._get_nested_pages(root_page, root_dir="")
 
-            page = Page.from_data(page_data=doc, parent_dir="./")
+            page = Page.from_data(page_data=doc, parent_dir="")
             self.pages[page.key] = page
