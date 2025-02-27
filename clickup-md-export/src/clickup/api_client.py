@@ -22,7 +22,7 @@ class ClickupAPIClient:
     def _get(self, url: str) -> requests.Response:
         return requests.get(url, headers=self.config.headers, timeout=10)
 
-    def search_docs(self, workspace_id: str):
+    def search_docs(self, workspace_id: str) -> dict:
         print(f"Getting docs from workspace {workspace_id}")
 
         url = Endpoints.search_docs
@@ -33,7 +33,7 @@ class ClickupAPIClient:
         # print(response.text)
         return response.json()
 
-    def get_doc_pages(self, doc_id: str):
+    def get_doc_pages(self, doc_id: str) -> dict:
         print(f"get doc pages for doc {doc_id}")
         url = Endpoints.get_doc_pages.format(doc_id=doc_id)
 
@@ -44,7 +44,7 @@ class ClickupAPIClient:
 
         return response_data
 
-    def get_doc(self, doc_id):
+    def get_doc(self, doc_id: str) -> dict:
         print(f"Getting doc {doc_id}")
         url = Endpoints.get_doc.format(doc_id=doc_id)
 
