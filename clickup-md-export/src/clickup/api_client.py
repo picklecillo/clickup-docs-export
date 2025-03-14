@@ -1,7 +1,8 @@
+from urllib.parse import urljoin
 import requests
 
 from settings.config import Config
-from settings.endpoints import Endpoints
+from clickup.endpoints import Endpoints
 
 
 class ClickupAPIClient:
@@ -19,8 +20,11 @@ class ClickupAPIClient:
     def __init__(self):
         self.config = Config()
 
+    def _url(self, url: str) -> str:
+        return urljoin(self.config.base_url, url)
+
     def _get(self, url: str) -> requests.Response:
-        return requests.get(url, headers=self.config.headers, timeout=10)
+        return requests.get(self._url(url), headers=self.config.headers, timeout=10)
 
     def search_docs(self, workspace_id: str) -> dict:
         print(f"Getting docs from workspace {workspace_id}")
