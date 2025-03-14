@@ -1,5 +1,6 @@
 # Custom x project
 tmp/
+clickup-md-export/exportsite/static/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
