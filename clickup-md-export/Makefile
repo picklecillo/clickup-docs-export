@@ -34,10 +34,10 @@ test: ## Test the code with pytest
 # 	@echo "🚀 Removing build artifacts"
 # 	@uv run python -c "import shutil; import os; shutil.rmtree('dist') if os.path.exists('dist') else None"
 
-# .PHONY: start-dev
-# start-dev: ## Start local dev server
-# 	@echo "Starting django project with runserver 🤖"
-# 	@uv run python wishlistapp/manage.py runserver
+.PHONY: start-dev
+start-dev: ## Start django local dev server
+	@echo "Starting django project with runserver 🤖"
+	@uv run python exportsite/manage.py runserver
 
 # .PHONY: serve
 # serve: ## Serve project with uvicorn
