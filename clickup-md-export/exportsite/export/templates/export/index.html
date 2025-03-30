@@ -13,6 +13,19 @@
     <p><a href="https://django-htmx.readthedocs.io/en/latest/tips.html#partial-rendering">See more in the docs</a>.</p>
   </section>
 
+  <section>
+    <section>
+      {{ result }}
+    </section>
+
+    <form action="/app/" method="post">
+      {% csrf_token %}
+      {{ form }}
+
+      <input type="submit" value="Submit" />
+    </form>
+  </section>
+
   {% partialdef table-section inline %}
   <article id=table>
     <section>
