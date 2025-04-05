@@ -1,4 +1,5 @@
-{% load django_htmx static %}
+{% load django_htmx %}
+{% load static %}
 
 <!doctype html>
 <html lang="en">
@@ -14,12 +15,7 @@
   {% htmx_script %}
 </head>
 
-<!--
-  Enable htmx extensions for all requests:
-  * debug: https://github.com/bigskysoftware/htmx-extensions/blob/main/src/debug/README.md
-  * event-header: https://github.com/bigskysoftware/htmx-extensions/blob/main/src/event-header/README.md
--->
-<body hx-ext="debug, event-header">
+<body hx-headers='{"x-csrftoken": "{{ csrf_token }}"}' hx-ext="debug, event-header">
   <header>
     <nav>
       <h1>

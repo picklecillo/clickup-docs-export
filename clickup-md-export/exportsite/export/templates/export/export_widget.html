@@ -1,0 +1,7 @@
+<div>Result: {{result}}</div>
+<form hx-post="export/" hx-target="#export-widget">
+    {% csrf_token %}
+    {{ form }}
+
+    <button type="submit">Submit!</button>
+</form>
