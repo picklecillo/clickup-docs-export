@@ -39,6 +39,6 @@ class IndexView(TemplateView):
             config = Config(**data)
             result = export_command(config=config)
 
-            return HttpResponseRedirect(f"/app/?result={result}")
+            return HttpResponseRedirect(f"?result={result}")
 
         return self.render_to_response(context)
