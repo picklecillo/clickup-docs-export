@@ -9,28 +9,20 @@ https://docs.djangoproject.com/en/5.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.1/ref/settings/
 """
-
+import os
 from pathlib import Path
 
+from dotenv import dotenv_values
+
+ENV = os.environ["ENV"]
+env_config = dotenv_values(f"../.env.{ENV}")
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-ri5q9--d-dfjhfbvhhd--r610hy_&0!2b+(=(tn@w1s$#_n48("
-
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = []
-
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 # Application definition
-
 INSTALLED_APPS = [
+    "tailwind",
     "django_htmx",
     "django.contrib.admin",
     "django.contrib.auth",
@@ -38,6 +30,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "theme.apps.ThemeConfig",
     "export.apps.ExportConfig",
 ]
 
@@ -128,3 +121,6 @@ STATICFILES_DIRS = [BASE_DIR / "common_static"]
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Tailwind CSS
+TAILWIND_APP_NAME = "theme"

@@ -1,5 +1,4 @@
 .PHONY: install
-
 install: ## Install project
 	@echo "Installing project for development..."
 	@uv sync
@@ -24,6 +23,11 @@ test: ## Test the code with pytest
 	@uv run pytest -s
 # 	@uv run python -m pytest --cov --cov-config=pyproject.toml --cov-report=xml
 
+.PHONY: build-css
+build-css: ## Build Tailwind CSS theme
+	@echo "🚀 Building Tailwind CSS"
+	@uv run python exportsite/manage.py tailwind build
+
 # .PHONY: build
 # build: clean-build ## Build wheel file
 # 	@echo "🚀 Creating wheel file"
@@ -33,6 +37,12 @@ test: ## Test the code with pytest
 # clean-build: ## Clean build artifacts
 # 	@echo "🚀 Removing build artifacts"
 # 	@uv run python -c "import shutil; import os; shutil.rmtree('dist') if os.path.exists('dist') else None"
+
+# https://django-tailwind.readthedocs.io/en/latest/usage.html#running-in-development-mode
+.PHONY: start-dev-css
+start-dev-css: ## Start django tailwind local dev server
+	@echo "Starting django tailwind local dev server 🤖"
+	@uv run python exportsite/manage.py tailwind start
 
 .PHONY: start-dev
 start-dev: ## Start django local dev server

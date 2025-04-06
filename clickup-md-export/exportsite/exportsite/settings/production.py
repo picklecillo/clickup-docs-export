@@ -1,0 +1,12 @@
+from .base import *  # noqa: F403
+from .base import env_config
+
+# See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
+
+DEBUG = False
+TESTING = False
+
+ALLOWED_HOSTS = ["127.0.0.1:8000"]
+
+# SECURITY WARNING: keep the secret key used in production secret!
+SECRET_KEY = env_config["SECRET_KEY"]

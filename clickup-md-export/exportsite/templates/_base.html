@@ -1,24 +1,27 @@
-{% load django_htmx %}
-{% load static %}
-
-<!doctype html>
+{% load django_htmx static tailwind_tags %}
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <title>{% block title %}{% endblock %}</title>
-  <link rel="stylesheet" href="{% static 'css/min.css' %}">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    {% tailwind_preload_css %}
+    {% tailwind_css %}
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
 
   <!-- An example of how we can configure htmx -->
   <!-- https://htmx.org/docs/#config -->
   <meta name="htmx-config" content='{"historyCacheSize": 15}'>
-
   {% htmx_script %}
 </head>
 
-<body hx-headers='{"x-csrftoken": "{{ csrf_token }}"}' hx-ext="debug, event-header">
+<body class="bg-gray-50 font-serif leading-normal tracking-normal" hx-headers='{"x-csrftoken": "{{ csrf_token }}"}' hx-ext="debug, event-header">
   <header>
     <nav>
-      <h1>
+      <h1 class="text-2xl">
         <a href="/">
           clickup docs export project
         </a>
@@ -30,8 +33,10 @@
       </ul>
     </nav>
   </header>
-  <main id="main">
+  <main id="main" class="container mx-auto">
+    <section class="flex items-center justify-center h-screen">
     {% block main %}{% endblock %}
+    </section>
   </main>
   <footer>
     <hr>
