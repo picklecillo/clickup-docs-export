@@ -11,6 +11,17 @@ class HtmxHttpRequest(HttpRequest):
     htmx: HtmxDetails
 
 
+class SampleView(TemplateView):
+    template_name = "export/sample.html"
+
+    def get(self, request: HtmxHttpRequest, *args, **kwargs):
+        context = self.get_context_data(**kwargs)
+
+        result = request.GET.get("result")
+        context["result"] = result
+
+        return self.render_to_response(context)
+
 class IndexView(TemplateView):
     template_name = "export/index.html"
 
