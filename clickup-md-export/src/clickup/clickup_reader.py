@@ -15,7 +15,10 @@ class ClickupReader:
 
         results = self.api_client.search_docs(workspace_id=self.workspace_id)
 
-        all_docs.extend(results["docs"])
+        try:
+            all_docs.extend(results["docs"])
+        except KeyError:
+            return []
         return all_docs
 
     def _get_doc_pages(self, doc_id):
