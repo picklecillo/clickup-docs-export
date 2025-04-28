@@ -1,7 +1,14 @@
-<div>Result: {{result}}</div>
-<form hx-post="export/" hx-target="#export-widget">
-    {% csrf_token %}
-    {{ form }}
+{% extends '_base.html' %}
 
-    <button type="submit">Submit!</button>
-</form>
+{% block main %}
+<div class="card w-full max-w-md shadow-2xl bg-base-100">
+      <div class="card-body">
+        <h2 class="text-2xl font-bold text-center mb-4">Export</h2>
+        <form hx-post="export/" hx-target="#export-widget">
+            {% csrf_token %}
+            {{ form }}
+            {% include "components/button.html" with text="Submit" %}
+        </form>
+    </div>
+</div>
+{% endblock main %}

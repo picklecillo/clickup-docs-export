@@ -18,31 +18,26 @@
   {% htmx_script %}
 </head>
 
-<body class="bg-gray-50 font-serif leading-normal tracking-normal" hx-headers='{"x-csrftoken": "{{ csrf_token }}"}' hx-ext="debug, event-header">
+<body class="bg-base-200 flex items-center justify-center min-h-screen" hx-headers='{"x-csrftoken": "{{ csrf_token }}"}' hx-ext="debug, event-header">
   <header>
-    <nav>
-      <h1 class="text-2xl">
-        <a href="/">
-          clickup docs export project
-        </a>
-      </h1>
-      <ul>
-        <li>
-          <a href="/app/">The app</a>
-        </li>
-      </ul>
+    <nav class="navbar bg-primary text-primary-content">
+      <div class="navbar-start">
+        <a class="btn btn-ghost" href="/">clickup docs export project</a>
+      </div>
+      <div class="navbar-center">
+        <a class="btn btn-ghost" href="/app/">The App</a>
+      </div>
     </nav>
   </header>
-  <main id="main" class="container mx-auto">
-    <section class="flex items-center justify-center h-screen">
+  <main id="main" class="flex container mx-auto items-center justify-center h-screen"> 
     {% block main %}{% endblock %}
-    </section>
   </main>
-  <footer>
-    <hr>
-    <p>
-      For more information see <a href="https://github.com/adamchainz/django-htmx">django-htmx</a> and <a href="https://htmx.org/">htmx</a>.
-    </p>
+  <footer class="footer footer-horizontal footer-center bg-primary text-primary-content p-10">
+    <div class="grid grid-flow-col gap-4">
+      <p>
+        For more information see <a href="https://github.com/adamchainz/django-htmx">django-htmx</a> and <a href="https://htmx.org/">htmx</a>.
+      </p>
+    </div>
   </footer>
 </body>
 </html>
