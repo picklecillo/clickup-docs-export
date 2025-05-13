@@ -3,7 +3,7 @@ import os
 from dotenv import dotenv_values
 
 ENV = os.environ["ENV"]
-env_config = dotenv_values(f"../../.env.{ENV}")
+env_config = dotenv_values(f"./.env.{ENV}")
 
 class Config:
     workspace_id = None
