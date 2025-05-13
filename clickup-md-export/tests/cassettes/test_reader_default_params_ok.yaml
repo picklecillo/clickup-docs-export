@@ -392,4 +392,122 @@ interactions:
     status:
       code: 200
       message: OK
+- request:
+    body: null
+    headers:
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.32.3
+      accept:
+      - application/json
+    method: GET
+    uri: https://api.clickup.com/api/v3/workspaces/None/docs
+  response:
+    body:
+      string: '{"err":"Authorization header required","status":400,"message":"Authorization
+        header required","timestamp":"2025-05-13T23:16:06.729Z","ECODE":"OAUTH_017"}'
+    headers:
+      Access-Control-Expose-Headers:
+      - server
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - no-store
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '153'
+      Content-Security-Policy:
+      - frame-ancestors 'self';
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 13 May 2025 23:16:06 GMT
+      Etag:
+      - W/"99-lWBdFHAepky+fegD2ICb2ytkcdM"
+      Expires:
+      - '0'
+      Vary:
+      - Origin
+      Via:
+      - 1.1 e2a278e5aabd96c347e7315ca544c222.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - -7wphjEAOqE5VicKN0ZPdZuiTpgsxlYxx7kIgmal_tnUaf_T78ojCg==
+      X-Amz-Cf-Pop:
+      - GRU1-P4
+      X-Cache:
+      - Error from cloudfront
+      X-Datadog-Trace-Id:
+      - '4803931996191669707'
+      X-Krakend:
+      - Version undefined
+      X-Krakend-Completed:
+      - 'false'
+      X-Powered-By:
+      - Express
+    status:
+      code: 400
+      message: Bad Request
+- request:
+    body: null
+    headers:
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.32.3
+      accept:
+      - application/json
+    method: GET
+    uri: https://api.clickup.com/api/v3/workspaces/None/docs
+  response:
+    body:
+      string: '{"err":"Authorization header required","status":400,"message":"Authorization
+        header required","timestamp":"2025-05-13T23:20:16.391Z","ECODE":"OAUTH_017"}'
+    headers:
+      Access-Control-Expose-Headers:
+      - server
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - no-store
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '153'
+      Content-Security-Policy:
+      - frame-ancestors 'self';
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Tue, 13 May 2025 23:20:16 GMT
+      Etag:
+      - W/"99-Qd53s5A2M9/sMzEPrRq+VmiL+Ts"
+      Expires:
+      - '0'
+      Vary:
+      - Origin
+      Via:
+      - 1.1 0de009f95f1e3cd087fa76e8d4b94cec.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - 87nKyS7j7bMQCfyrX4hRGzHgno2ZvT6GlPOdcpCxQBMK9vjbwZLlow==
+      X-Amz-Cf-Pop:
+      - GRU1-P4
+      X-Cache:
+      - Error from cloudfront
+      X-Datadog-Trace-Id:
+      - '16384770840247746863'
+      X-Krakend:
+      - Version undefined
+      X-Krakend-Completed:
+      - 'false'
+      X-Powered-By:
+      - Express
+    status:
+      code: 400
+      message: Bad Request
 version: 1

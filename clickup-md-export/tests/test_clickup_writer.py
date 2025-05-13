@@ -10,4 +10,4 @@ def test_writer_default_params_ok(tmp_path, read_all_pages):
     writer = LocalWriter(root_dir=tmp_path)
     writer.write(pages)
 
-    assert 1 == 1
+    assert len(pages) == 13
