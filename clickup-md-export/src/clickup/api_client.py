@@ -1,8 +1,9 @@
 from urllib.parse import urljoin
+
 import requests
 
-from settings.config import Config
 from clickup.endpoints import Endpoints
+from settings.config import Config
 
 
 class ClickupAPIClient:
