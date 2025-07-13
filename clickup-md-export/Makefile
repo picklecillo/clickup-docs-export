@@ -4,6 +4,11 @@ install: ## Install project
 	@uv sync
 # 	@uv run pre-commit install
 
+.PHONY: install-prod
+install: ## Install project for prod
+	@echo "Installing project for production..."
+	@uv sync --no-dev --locked
+
 # .PHONY: check
 # check: ## Run code quality tools.
 # 	@echo "🚀 Checking lock file consistency with 'pyproject.toml'"
@@ -28,15 +33,15 @@ build-css: ## Build Tailwind CSS theme
 	@echo "🚀 Building Tailwind CSS"
 	@uv run python exportsite/manage.py tailwind build
 
-# .PHONY: build
-# build: clean-build ## Build wheel file
-# 	@echo "🚀 Creating wheel file"
-# 	@uvx --from build pyproject-build --installer uv
+.PHONY: build
+build: clean-build ## Build wheel file
+	@echo "🚀 Creating wheel file"
+	@uvx --from build pyproject-build --installer uv
 
-# .PHONY: clean-build
-# clean-build: ## Clean build artifacts
-# 	@echo "🚀 Removing build artifacts"
-# 	@uv run python -c "import shutil; import os; shutil.rmtree('dist') if os.path.exists('dist') else None"
+.PHONY: clean-build
+clean-build: ## Clean build artifacts
+	@echo "🚀 Removing build artifacts"
+	@uv run python -c "import shutil; import os; shutil.rmtree('dist') if os.path.exists('dist') else None"
 
 # https://django-tailwind.readthedocs.io/en/latest/usage.html#running-in-development-mode
 .PHONY: start-dev-css
