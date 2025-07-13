@@ -15,8 +15,8 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
+env_config = dotenv_values("../.env")
 ENV = os.environ["ENV"]
-env_config = dotenv_values(f"../.env.{ENV}")
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
