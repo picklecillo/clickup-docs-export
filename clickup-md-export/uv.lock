@@ -280,6 +280,7 @@ dependencies = [
     { name = "mdutils" },
     { name = "python-dotenv" },
     { name = "requests" },
+    { name = "tailwind" },
 ]
 
 [package.dev-dependencies]
@@ -303,6 +304,7 @@ requires-dist = [
     { name = "mdutils", specifier = ">=1.6.0" },
     { name = "python-dotenv", specifier = ">=1.0.1" },
     { name = "requests", specifier = ">=2.32.3" },
+    { name = "tailwind", specifier = ">=3.1.5b0" },
 ]
 
 [package.metadata.requires-dev]
@@ -1408,6 +1410,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/44/b6/fb9a32e3c5d59b1e383c357534c63c2d3caa6f25bf3c59dd89d296ecbaec/starlette-0.46.0.tar.gz", hash = "sha256:b359e4567456b28d473d0193f34c0de0ed49710d75ef183a74a5ce0499324f50", size = 2575568 }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/41/94/8af675a62e3c91c2dee47cf92e602cfac86e8767b1a1ac3caf1b327c2ab0/starlette-0.46.0-py3-none-any.whl", hash = "sha256:913f0798bd90ba90a9156383bcf1350a17d6259451d0d8ee27fc0cf2db609038", size = 71991 },
+]
+
+[[package]]
+name = "tailwind"
+version = "3.1.5b0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b1/c6/a265bf8cea8d8c17e4e721abe3d99cece6b515f0c8d8320b1af2ead8d347/tailwind-3.1.5b0-py3-none-macosx_10_9_x86_64.whl", hash = "sha256:6baf950e4487794df56db3c2f749d2d35c91e9ac54cacd82220d91a199b19c40", size = 19496122 },
+    { url = "https://files.pythonhosted.org/packages/d8/73/b27d2bfddb40f24df0e4db6aa81eeeb480b0b41d034129b50d62d1fe527f/tailwind-3.1.5b0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:0934b76c6afb45e0601a4acc4ef7d57701249978c53d6ccff4ea0c85263369cf", size = 17805712 },
+    { url = "https://files.pythonhosted.org/packages/39/55/0891c7e8374fac43b59431b2635987b7742ed24f20d7eadf879b44d058f6/tailwind-3.1.5b0-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.manylinux_2_24_aarch64.whl", hash = "sha256:97974629edd0ce595794fdb40d3318c259e7992d67461949cb5687d1ab9faf48", size = 16196897 },
+    { url = "https://files.pythonhosted.org/packages/46/15/e17a4b708d615ce6e6c36783a698f5e75c92edb73c75453a1dadc81ecddb/tailwind-3.1.5b0-py3-none-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_12_x86_64.manylinux2010_x86_64.whl", hash = "sha256:f61e4a1dd2d43076af818fa8281f2624a34c3d4d8aed2045538f03cfdfde438a", size = 17622295 },
+    { url = "https://files.pythonhosted.org/packages/58/da/70fa56d15df78bd07905c9e48dad7c27aba9c07a177e1c92a39d1fd53361/tailwind-3.1.5b0-py3-none-win_amd64.whl", hash = "sha256:96fcb172730926c48c5a6e35d614259b00e35c89805932e0b671239504d13acb", size = 15922905 },
 ]
 
 [[package]]
