@@ -5,7 +5,7 @@ install: ## Install project
 # 	@uv run pre-commit install
 
 .PHONY: install-prod
-install: ## Install project for prod
+install-prod: ## Install project for prod
 	@echo "Installing project for production..."
 	@uv sync --no-dev --locked
 
