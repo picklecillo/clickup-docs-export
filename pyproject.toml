@@ -18,6 +18,7 @@ dependencies = [
     "python-dotenv>=1.0.1",
     "requests>=2.32.3",
     "tailwind>=3.1.5b0",
+    "django-browser-reload>=1.18.0",
 ]
 
 [build-system]
