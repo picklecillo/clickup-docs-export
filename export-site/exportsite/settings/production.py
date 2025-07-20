@@ -5,8 +5,10 @@ from .base import env_config
 
 DEBUG = False
 TESTING = False
+LOGGING = True
 
-ALLOWED_HOSTS = ["127.0.0.1:8000", "picklecillo.pythonanywhere.com"]
+
+ALLOWED_HOSTS = ["127.0.0.1", "picklecillo.pythonanywhere.com"]
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = env_config["SECRET_KEY"]
