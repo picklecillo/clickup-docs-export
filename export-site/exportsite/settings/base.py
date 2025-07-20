@@ -11,9 +11,12 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
 import os
+from logging import config as logging_config
 from pathlib import Path
 
 from dotenv import dotenv_values
+
+from .logging import LOGGING
 
 env_config = dotenv_values(".env")
 ENV = env_config.get("ENV", "DEVELOPMENT")
@@ -74,6 +77,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "exportsite.wsgi.application"
 
+# Logging
+LOGGING_CONFIG = None  # Needed to use `logging.config.dictConfig` manually
+logging_config.dictConfig(LOGGING)
 
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
