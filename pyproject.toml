@@ -1,5 +1,5 @@
 [project]
-name = "export-site"
+name = "clickup-export-to-md"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.11"
 dependencies = [
     "clickup-exporter",
+    "export-site",
     "cookiecutter>=2.6.0",
     "django>=5.1.6",
     "django-htmx>=1.23.0",
@@ -38,9 +39,10 @@ dev = [
 
 [tool.uv.sources]
 clickup-exporter = { path = "./clickup-exporter/", editable = true }
+export-site = { path = "./export-site/", editable = true }
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/clickup"]
+packages = ["clickup_exporter", "export_site"]
 
 # LINT + FORMAT
 [tool.ruff]

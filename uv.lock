@@ -269,6 +269,63 @@ wheels = [
 ]
 
 [[package]]
+name = "clickup-export-to-md"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "clickup-exporter" },
+    { name = "cookiecutter" },
+    { name = "django" },
+    { name = "django-htmx" },
+    { name = "export-site" },
+    { name = "htmx" },
+    { name = "mdutils" },
+    { name = "python-dotenv" },
+    { name = "requests" },
+    { name = "tailwind" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "django-debug-toolbar" },
+    { name = "django-debug-toolbar-template-profiler" },
+    { name = "django-tailwind", extra = ["reload"] },
+    { name = "ipdb" },
+    { name = "pdbeditorsupport" },
+    { name = "pylint" },
+    { name = "pytest" },
+    { name = "pytest-vcr" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "clickup-exporter", editable = "clickup-exporter" },
+    { name = "cookiecutter", specifier = ">=2.6.0" },
+    { name = "django", specifier = ">=5.1.6" },
+    { name = "django-htmx", specifier = ">=1.23.0" },
+    { name = "export-site", editable = "export-site" },
+    { name = "htmx", specifier = ">=0.0.0" },
+    { name = "mdutils", specifier = ">=1.6.0" },
+    { name = "python-dotenv", specifier = ">=1.0.1" },
+    { name = "requests", specifier = ">=2.32.3" },
+    { name = "tailwind", specifier = ">=3.1.5b0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "django-debug-toolbar", specifier = ">=5.1.0" },
+    { name = "django-debug-toolbar-template-profiler", specifier = ">=2.1.0" },
+    { name = "django-tailwind", extras = ["reload"], specifier = ">=4.0.1" },
+    { name = "ipdb", specifier = ">=0.13.13" },
+    { name = "pdbeditorsupport", specifier = ">=0.4.0" },
+    { name = "pylint", specifier = ">=3.3.3" },
+    { name = "pytest", specifier = ">=8.3.4" },
+    { name = "pytest-vcr", specifier = ">=1.0.2" },
+    { name = "ruff", specifier = ">=0.8.6" },
+]
+
+[[package]]
 name = "clickup-exporter"
 version = "0.1.0"
 source = { editable = "clickup-exporter" }
@@ -450,56 +507,16 @@ wheels = [
 [[package]]
 name = "export-site"
 version = "0.1.0"
-source = { editable = "." }
+source = { editable = "export-site" }
 dependencies = [
     { name = "clickup-exporter" },
-    { name = "cookiecutter" },
     { name = "django" },
-    { name = "django-htmx" },
-    { name = "htmx" },
-    { name = "mdutils" },
-    { name = "python-dotenv" },
-    { name = "requests" },
-    { name = "tailwind" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "django-debug-toolbar" },
-    { name = "django-debug-toolbar-template-profiler" },
-    { name = "django-tailwind", extra = ["reload"] },
-    { name = "ipdb" },
-    { name = "pdbeditorsupport" },
-    { name = "pylint" },
-    { name = "pytest" },
-    { name = "pytest-vcr" },
-    { name = "ruff" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "clickup-exporter", editable = "clickup-exporter" },
-    { name = "cookiecutter", specifier = ">=2.6.0" },
-    { name = "django", specifier = ">=5.1.6" },
-    { name = "django-htmx", specifier = ">=1.23.0" },
-    { name = "htmx", specifier = ">=0.0.0" },
-    { name = "mdutils", specifier = ">=1.6.0" },
-    { name = "python-dotenv", specifier = ">=1.0.1" },
-    { name = "requests", specifier = ">=2.32.3" },
-    { name = "tailwind", specifier = ">=3.1.5b0" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "django-debug-toolbar", specifier = ">=5.1.0" },
-    { name = "django-debug-toolbar-template-profiler", specifier = ">=2.1.0" },
-    { name = "django-tailwind", extras = ["reload"], specifier = ">=4.0.1" },
-    { name = "ipdb", specifier = ">=0.13.13" },
-    { name = "pdbeditorsupport", specifier = ">=0.4.0" },
-    { name = "pylint", specifier = ">=3.3.3" },
-    { name = "pytest", specifier = ">=8.3.4" },
-    { name = "pytest-vcr", specifier = ">=1.0.2" },
-    { name = "ruff", specifier = ">=0.8.6" },
+    { name = "django", specifier = ">=4.2" },
 ]
 
 [[package]]
