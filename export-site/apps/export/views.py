@@ -1,26 +1,15 @@
+from clickup_exporter.commands import export as export_command
+from clickup_exporter.settings.config import Config
 from django.http import HttpRequest
 from django.views.generic import TemplateView
 from django_htmx.middleware import HtmxDetails
 
-from clickup_exporter.commands import export as export_command
-from clickup_exporter.settings.config import Config
 from apps.export.forms import ExportForm
 
 
 class HtmxHttpRequest(HttpRequest):
     htmx: HtmxDetails
 
-
-class SampleView(TemplateView):
-    template_name = "export/sample.html"
-
-    def get(self, request: HtmxHttpRequest, *args, **kwargs):
-        context = self.get_context_data(**kwargs)
-
-        result = request.GET.get("result")
-        context["result"] = result
-
-        return self.render_to_response(context)
 
 class IndexView(TemplateView):
     template_name = "export/index.html"
@@ -58,13 +47,13 @@ class IndexView(TemplateView):
 class ExportWidgetView(TemplateView):
     template_name = "export/export_widget.html"
 
-    # def get(self, request: HtmxHttpRequest, *args, **kwargs):
-        # context = self.get_context_data(**kwargs)
+    def get(self, request: HtmxHttpRequest, *args, **kwargs):
+        context = self.get_context_data(**kwargs)
 
-        # result = request.GET.get("result")
-        # context["result"] = result
+        result = request.GET.get("result")
+        context["result"] = result
 
-        # return self.render_to_response(context)
+        return self.render_to_response(context)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
