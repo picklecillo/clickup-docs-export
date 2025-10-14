@@ -4,8 +4,10 @@
 
 {% block main %}
 
+<div class="flex justify-center">
   <section id="export-widget" hx-get="export/" hx-trigger="load delay:500ms">
     <div class="skeleton h-32 w-32"></div>
   </section>
+</div>
 
 {% endblock main %}
