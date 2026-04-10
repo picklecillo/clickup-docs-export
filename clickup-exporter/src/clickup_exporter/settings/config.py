@@ -13,7 +13,7 @@ class Config:
         self.workspace_id = kwargs.get(
             "workspace_id", EnvConfig.clickup_workspace_id
         )
-        self.afpi_token = kwargs.get("api_token", EnvConfig.clickup_api_token)
+        self.api_token = kwargs.get("api_token", EnvConfig.clickup_api_token)
         self.base_url = kwargs.get(
             "base_url",
             f"https://api.clickup.com/api/v3/workspaces/{self.workspace_id}/",
