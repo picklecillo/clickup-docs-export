@@ -21,11 +21,12 @@ class LocalWriter:
 
     def _write_page(self, doc: Page, root_dir: str):
         md_page = self._get_md_page(doc=doc, root_dir=root_dir)
+        dest_dir = os.path.join(os.path.abspath(root_dir), doc.folder_path)
 
         if doc.pages:
             self._write_page_index(doc=doc, md_page=md_page)
 
-        self._write_page_content(doc=doc, md_page=md_page)
+        self._write_page_content(doc=doc, md_page=md_page, dest_dir=dest_dir)
 
         md_page.create_md_file()
 
@@ -57,5 +58,8 @@ class LocalWriter:
         md_page.new_list(items=subpages, marked_with="*")
         md_page.new_line()
 
-    def _write_page_content(self, doc, md_page):
-        md_page.write(doc.content)
+    def _write_page_content(self, doc, md_page, dest_dir: str):
+        from clickup_exporter.writer.image_downloader import download_and_localize
+
+        content = download_and_localize(doc.content, dest_dir)
+        md_page.write(content)
