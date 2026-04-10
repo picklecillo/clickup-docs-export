@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-export = "cli:export"
+export = "clickup_exporter.cli:export"
 
 [build-system]
 requires = ["hatchling"]
