@@ -1,11 +1,29 @@
 <div class="card w-full max-w-md shadow-sm bg-base-100 m-10">
-      <div class="card-body">
-        <h2 class="text-2xl font-bold text-center mb-4">Export</h2>
-        <form hx-post="export/" hx-target="#export-widget">
-            {{ form }}
-            <div class="card-actions justify-end">
-                {% include "components/button.html" with text="Submit" %}
-            </div>
-        </form>
-    </div>
+  <div class="card-body">
+    <h2 class="text-2xl font-bold text-center mb-4">Export</h2>
+
+    {% if export_done %}
+      <div class="flex flex-col items-center gap-4 py-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+        <p class="text-center">Export complete!</p>
+        <a href="/export/download/" class="btn btn-primary btn-sm">Download again</a>
+      </div>
+    {% else %}
+      <form hx-post="export/" hx-target="#export-widget" hx-indicator="#export-spinner">
+        {{ form }}
+        <div class="card-actions justify-end items-center gap-3 mt-4">
+          <span id="export-spinner" class="htmx-indicator loading loading-spinner loading-md"></span>
+          {% include "components/button.html" with text="Export" %}
+        </div>
+      </form>
+    {% endif %}
+  </div>
 </div>
+
+<script>
+  document.body.addEventListener("downloadReady", function () {
+    window.location.href = "/export/download/";
+  });
+</script>
