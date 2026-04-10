@@ -28,5 +28,5 @@ class Page:
             title=title,
             title_slug=title_slug,
             content=page_data.get("content", ""),
-            pages=page_data.get("pages"),
+            pages=page_data.get("pages", []),
         )
