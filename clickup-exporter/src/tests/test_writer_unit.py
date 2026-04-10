@@ -54,3 +54,28 @@ def test_write_page_without_subpages_omits_subpages_section(tmp_path):
     writer.write({"leaf_page_p1": page})
     content = list(tmp_path.rglob("*.md"))[0].read_text()
     assert "Subpages" not in content
+
+
+def test_subpage_link_points_to_correct_filename(tmp_path):
+    # Files are written as {id}-{title_slug}.md, so links must match that format.
+    writer = LocalWriter(root_dir=tmp_path)
+    page = make_page(
+        id="p1",
+        name="Parent",
+        pages=[{"id": "child1", "name": "Child One"}],
+    )
+    writer.write({"parent_p1": page})
+    content = list(tmp_path.rglob("*.md"))[0].read_text()
+    assert "child1/child1-child_one.md" in content
+
+
+def test_subpage_link_uses_page_title_as_link_text(tmp_path):
+    writer = LocalWriter(root_dir=tmp_path)
+    page = make_page(
+        id="p1",
+        name="Parent",
+        pages=[{"id": "child1", "name": "Child One"}],
+    )
+    writer.write({"parent_p1": page})
+    content = list(tmp_path.rglob("*.md"))[0].read_text()
+    assert "[Child One]" in content

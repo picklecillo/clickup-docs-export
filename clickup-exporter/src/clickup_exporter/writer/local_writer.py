@@ -47,9 +47,12 @@ class LocalWriter:
     def _write_page_index(self, doc, md_page):
         md_page.new_header(level=1, title="Subpages", add_table_of_contents="n")
 
-        subpages = [
-            f"[{page['id']}](./{page['id']}/{page['id']}.md)" for page in doc.pages
-        ]
+        subpages = []
+        for page in doc.pages:
+            page_id = page["id"]
+            title = page.get("name") or "Untitled"
+            slug = title.lower().replace(" ", "_")
+            subpages.append(f"[{title}](./{page_id}/{page_id}-{slug}.md)")
 
         md_page.new_list(items=subpages, marked_with="*")
         md_page.new_line()
