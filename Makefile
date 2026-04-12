@@ -27,9 +27,9 @@ export: ## Export ClickUp workspace docs
 test: ## Test the code with pytest
 	@echo "Running pytest..."
 	@echo "Testing clickup-exporter"
-	@uv run --directory clickup-exporter pytest -s
+	@uv run --project clickup-exporter pytest -s
 	@echo "Testing export-site"
-	@uv run --directory export-site pytest -s
+	@uv run --project export-site pytest -s
 # 	@uv run python -m pytest --cov --cov-config=pyproject.toml --cov-report=xml
 
 .PHONY: build-css
