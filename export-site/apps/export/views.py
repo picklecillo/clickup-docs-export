@@ -45,7 +45,7 @@ class ExportWidgetView(TemplateView):
             request.session["export_zip_path"] = zip_path
             request.session["export_workspace_id"] = data["workspace_id"]
 
-            response = self.render_to_response({**context, "export_done": True})
+            response = self.render_to_response({**context, "export_done": True, "workspace_id": data["workspace_id"]})
             response["HX-Trigger"] = "downloadReady"
             return response
 
