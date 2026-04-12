@@ -63,6 +63,14 @@ serve: ## Serve project with uvicorn
 	@echo "Starting django project with uvicorn 🤖"
 	@uv run --project export-site python -m uvicorn --app-dir exportsite/ exportsite.wsgi:application
 
+.PHONY: up
+up: ## Start the site container in the background
+	@docker compose up -d --build
+
+.PHONY: logs
+logs: ## Tail logs for the site container
+	@docker compose logs -f site
+
 .PHONY: help
 help:
 	@uv run python -c "import re; \

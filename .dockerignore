@@ -1,0 +1,26 @@
+.git/
+.venv/
+export-site/.venv/
+clickup-exporter/.venv/
+
+# Node / Tailwind build deps (compiled CSS is already committed)
+export-site/apps/theme/static_src/node_modules/
+
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Secrets and local config — must be provided at runtime
+.env
+.env.*
+
+# Dev/test artifacts
+tmp/
+htmlcov/
+.coverage
+.pytest_cache/
+*.log
+db.sqlite3

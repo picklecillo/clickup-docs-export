@@ -1,0 +1,10 @@
+services:
+  site:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      ENV: development
+      SECRET_KEY: im-a-secret-123
+      DEBUG: True
+
