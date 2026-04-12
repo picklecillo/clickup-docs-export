@@ -7,45 +7,24 @@ authors = [
     { name = "picklecillo", email = "picklecillo@gmail.com" }
 ]
 requires-python = ">=3.11"
-dependencies = [
-    "clickup-exporter",
-    "export-site",
-    "cookiecutter>=2.6.0",
-    "django>=5.1.6",
-    "django-htmx>=1.23.0",
-    "htmx>=0.0.0",
-    "mdutils>=1.6.0",
-    "python-dotenv>=1.0.1",
-    "requests>=2.32.3",
-    "tailwind>=3.1.5b0",
-    "django-tailwind>=4.4.2",
-]
+dependencies = []
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+# [build-system]
+# requires = ["hatchling"]
+# build-backend = "hatchling.build"
 
-[dependency-groups]
-dev = [
-    "django-browser-reload>=1.18.0",
-    "django-tailwind[reload]>=4.0.1",
-    "django-debug-toolbar>=5.1.0",
-    "django-debug-toolbar-template-profiler>=2.1.0",
-    "ipdb>=0.13.13",
-    "pylint>=3.3.3",
-    "pytest>=8.3.4",
-    "pytest-vcr>=1.0.2",
-    "ruff>=0.8.6",
-    "pdbeditorsupport>=0.4.0",
-    "gunicorn>=23.0.0",
-]
+[tool.uv.workspace]
+members = ["clickup-exporter", "export-site"]
 
 [tool.uv.sources]
-clickup-exporter = { path = "./clickup-exporter/", editable = true }
-export-site = { path = "./export-site/", editable = true }
+clickup-exporter = { workspace = true }
+export-site = { workspace = true }
 
-[tool.hatch.build.targets.wheel]
-packages = ["clickup_exporter", "export_site"]
+# clickup-exporter = { path = "./clickup-exporter/", editable = true }
+# export-site = { path = "./export-site/", editable = true }
+
+# [tool.hatch.build.targets.wheel]
+# packages = ["clickup_exporter", "export_site"]
 
 # LINT + FORMAT
 [tool.ruff]
