@@ -1,0 +1,54 @@
+# fly.toml — update `app` to match your Fly.io app name (flyctl apps create <name>)
+app = "docsup"
+primary_region = "gru"
+
+[build]
+dockerfile = 'Dockerfile'
+
+[env]
+  PORT = "8000"
+  DEBUG = "False"
+  ENV = "production"
+  ALLOWED_HOSTS = ".fly.dev"
+  UV_NO_SYNC = "1"
+
+[processes]
+  app = "uv run gunicorn exportsite.wsgi:application --bind 0.0.0.0:8000 --workers 1"
+
+# [deploy]
+  # release_command = "sh -c 'for i in 1 2 3 4 5; do uv run python manage.py migrate --noinput && exit 0; echo \"Retry $i...\"; sleep 5; done; exit 1'"
+
+[[services]]
+  http_checks = []
+  internal_port = 8000
+  processes = ["app"]
+  protocol = "tcp"
+  script_checks = []
+  [services.concurrency]
+    hard_limit = 25
+    soft_limit = 20
+    type = "connections"
+
+  [[services.ports]]
+    force_https = true
+    handlers = ["http"]
+    port = 80
+
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port = 443
+
+  [[services.tcp_checks]]
+    grace_period = "10s"
+    interval = "30s"
+    timeout = "5s"
+    # path = "/health/"
+    path = "/"
+
+# [[mounts]]
+#   source = "media_data"
+#   destination = "/app/media"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
