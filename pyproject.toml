@@ -18,7 +18,7 @@ dependencies = [
     "python-dotenv>=1.0.1",
     "requests>=2.32.3",
     "tailwind>=3.1.5b0",
-    "django-browser-reload>=1.18.0",
+    "django-tailwind>=4.4.2",
 ]
 
 [build-system]
@@ -27,6 +27,7 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
+    "django-browser-reload>=1.18.0",
     "django-tailwind[reload]>=4.0.1",
     "django-debug-toolbar>=5.1.0",
     "django-debug-toolbar-template-profiler>=2.1.0",
