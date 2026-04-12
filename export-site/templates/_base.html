@@ -4,43 +4,232 @@
 <head>
   <meta charset="utf-8">
   <title>{% block title %}{% endblock %}</title>
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    {% tailwind_preload_css %}
-    {% tailwind_css %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+  {% tailwind_preload_css %}
+  {% tailwind_css %}
   <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
   <link rel="stylesheet" href="{% static 'css/theme.css' %}">
 
-  <!-- An example of how we can configure htmx -->
-  <!-- https://htmx.org/docs/#config -->
   <meta name="htmx-config" content='{"historyCacheSize": 15}'>
   {% htmx_script %}
+
+  <style>
+    *, *::before, *::after {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    html {
+      min-height: 100%;
+      background-color: var(--color-base-200);
+      background-image:
+        radial-gradient(circle, oklch(36% 0.025 277) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    body {
+      background: transparent;
+    }
+
+    /* ── Terminal window ────────────────────────────────── */
+    .terminal-window {
+      border: 1px solid oklch(40% 0.035 277);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px oklch(18% 0.02 277),
+        0 24px 64px oklch(8% 0.03 277 / 0.85);
+    }
+
+    .terminal-titlebar {
+      background: oklch(23% 0.022 277);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 1px solid oklch(33% 0.03 277);
+      user-select: none;
+    }
+
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .terminal-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: oklch(55% 0.03 277);
+      margin-left: 8px;
+    }
+
+    .terminal-body {
+      background: oklch(17% 0.018 277);
+      padding: 28px 32px 32px;
+    }
+
+    /* ── Form fields ─────────────────────────────────────── */
+    .t-field {
+      margin-bottom: 22px;
+    }
+
+    .t-label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: oklch(65% 0.14 301);
+      margin-bottom: 8px;
+    }
+
+    .t-input-wrap {
+      position: relative;
+    }
+
+    .t-prompt {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: oklch(72% 0.18 346);
+      font-size: 0.85rem;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .t-input {
+      width: 100%;
+      background: oklch(22% 0.02 277);
+      border: 1px solid oklch(38% 0.04 277);
+      border-radius: 5px;
+      color: oklch(96% 0.007 106);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      padding: 10px 13px 10px 32px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .t-input::placeholder {
+      color: oklch(45% 0.025 277);
+    }
+
+    .t-input:focus {
+      border-color: oklch(72% 0.18 346);
+      box-shadow: 0 0 0 3px oklch(72% 0.18 346 / 0.12);
+    }
+
+    .t-input.is-error {
+      border-color: oklch(68% 0.2 24);
+    }
+
+    .t-error {
+      font-size: 0.7rem;
+      color: oklch(68% 0.2 24);
+      margin-top: 5px;
+      padding-left: 2px;
+    }
+
+    /* ── Export button ───────────────────────────────────── */
+    .t-btn {
+      background: oklch(72% 0.18 346);
+      color: oklch(14% 0.036 346);
+      border: none;
+      border-radius: 5px;
+      padding: 10px 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .t-btn:hover {
+      background: oklch(80% 0.18 346);
+      box-shadow: 0 0 16px oklch(72% 0.18 346 / 0.35);
+    }
+
+    .t-btn:active {
+      transform: scale(0.97);
+    }
+
+    form.htmx-request .t-btn {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* ── Spinner ─────────────────────────────────────────── */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 9px;
+      height: 1em;
+      background: oklch(72% 0.18 346);
+      vertical-align: text-bottom;
+      border-radius: 1px;
+      animation: blink 1s step-end infinite;
+    }
+
+    .htmx-indicator {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .htmx-request .htmx-indicator,
+    .htmx-request.htmx-indicator {
+      opacity: 1;
+    }
+
+    /* ── Success state ───────────────────────────────────── */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .success-line {
+      opacity: 0;
+      animation: fade-up 0.35s ease forwards;
+    }
+    .success-line:nth-child(1) { animation-delay: 0.05s; }
+    .success-line:nth-child(2) { animation-delay: 0.2s; }
+    .success-line:nth-child(3) { animation-delay: 0.35s; }
+    .success-line:nth-child(4) { animation-delay: 0.5s; }
+    .success-line:nth-child(5) { animation-delay: 0.68s; }
+  </style>
+
+  {% block extra_head %}{% endblock %}
 </head>
 
-<body class="bg-base-200 min-h-screen" hx-headers='{"x-csrftoken": "{{ csrf_token }}"}' hx-ext="debug, event-header">
-  <header>
-    <nav class="navbar bg-primary text-primary-content">
-      <div class="navbar-start">
-        <a class="text-sm/6" href="/">clickup docs export project</a>
+<body class="min-h-screen" hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'>
+
+  <header style="border-bottom: 1px solid oklch(33% 0.03 277);">
+    <div class="max-w-3xl mx-auto px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span style="color: oklch(72% 0.18 346); font-size: 0.85rem;">❯_</span>
+        <span style="color: oklch(55% 0.03 277); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;">clickup-to-md</span>
       </div>
-      <div class="navbar-center">
-        <a class="text-sm/6" href="/app/">The App</a>
-      </div>
-    </nav>
+      <span style="color: oklch(40% 0.025 277); font-size: 0.65rem; letter-spacing: 0.1em;">v0.1.0</span>
+    </div>
   </header>
-  <main id="main" class="grid grid-cols-1">
-    <div class="flex justify-center">
-      {% block main %}{% endblock %}
-      
-    </div>
+
+  <main class="flex-1 flex flex-col items-center justify-center px-8 py-16">
+    {% block main %}{% endblock %}
   </main>
-  <footer class="footer footer-horizontal footer-center bg-primary text-primary-content p-10">
-    <div class="grid grid-flow-col gap-4">
-      <p>
-        For more information see <a href="https://github.com/adamchainz/django-htmx">django-htmx</a> and <a href="https://htmx.org/">htmx</a>.
-      </p>
-    </div>
-  </footer>
+
 </body>
 </html>

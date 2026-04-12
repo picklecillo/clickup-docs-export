@@ -1,24 +1,97 @@
-<div class="card w-full max-w-md shadow-sm bg-base-100 m-10">
-  <div class="card-body">
-    <h2 class="text-2xl font-bold text-center mb-4">Export</h2>
+<div class="terminal-window">
+  <div class="terminal-titlebar">
+    <span class="terminal-dot" style="background: oklch(68% 0.2 24 / 0.7);"></span>
+    <span class="terminal-dot" style="background: oklch(83% 0.13 66 / 0.7);"></span>
+    <span class="terminal-dot" style="background: oklch(87% 0.22 148 / 0.7);"></span>
+    <span class="terminal-title">
+      {% if export_done %}export.sh — done{% else %}export.sh{% endif %}
+    </span>
+  </div>
+
+  <div class="terminal-body flex flex-col">
 
     {% if export_done %}
-      <div class="flex flex-col items-center gap-4 py-4">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-        </svg>
-        <p class="text-center">Export complete!</p>
-        <a href="/export/download/" class="btn btn-primary btn-sm">Download again</a>
-      </div>
-    {% else %}
-      <form hx-post="export/" hx-target="#export-widget" hx-indicator="#export-spinner">
-        {{ form }}
-        <div class="card-actions justify-end items-center gap-3 mt-4">
-          <span id="export-spinner" class="htmx-indicator loading loading-spinner loading-md"></span>
-          {% include "components/button.html" with text="Export" %}
+
+      <div style="font-size: 0.8rem; line-height: 1.9;">
+        <p class="success-line" style="color: oklch(50% 0.025 277);">
+          $ ./export.sh --workspace {{ workspace_id }}
+        </p>
+        <p class="success-line" style="color: oklch(87% 0.22 148);">
+          ✓ &nbsp;docs fetched
+        </p>
+        <p class="success-line" style="color: oklch(87% 0.22 148);">
+          ✓ &nbsp;markdown written
+        </p>
+        <p class="success-line" style="color: oklch(87% 0.22 148);">
+          ✓ &nbsp;archive created
+        </p>
+        <div class="success-line" style="margin-top: 24px; padding-top: 20px; border-top: 1px solid oklch(30% 0.025 277); display: flex; align-items: center; justify-content: space-between;">
+          <span style="color: oklch(50% 0.025 277); font-size: 0.7rem; letter-spacing: 0.1em;">
+            {{ workspace_id }}_export.zip
+          </span>
+          <a href="/export/download/" class="t-btn">↓ &nbsp;download</a>
         </div>
+      </div>
+
+    {% else %}
+
+      <form hx-post="export/" hx-target="#export-widget" hx-indicator="#export-spinner">
+
+        <div class="t-field">
+          <label class="t-label" for="{{ form.workspace_id.id_for_label }}">workspace_id</label>
+          <div class="t-input-wrap">
+            <span class="t-prompt">❯</span>
+            <input
+              type="text"
+              name="{{ form.workspace_id.html_name }}"
+              id="{{ form.workspace_id.id_for_label }}"
+              class="t-input{% if form.workspace_id.errors %} is-error{% endif %}"
+              placeholder="12345678"
+              {% if form.workspace_id.value %}value="{{ form.workspace_id.value }}"{% endif %}
+              minlength="8"
+              maxlength="10"
+              autocomplete="off"
+              required
+            >
+          </div>
+          {% if form.workspace_id.errors %}
+            <p class="t-error">{{ form.workspace_id.errors|first }}</p>
+          {% endif %}
+        </div>
+
+        <div class="t-field" style="margin-bottom: 28px;">
+          <label class="t-label" for="{{ form.api_token.id_for_label }}">api_token</label>
+          <div class="t-input-wrap">
+            <span class="t-prompt">❯</span>
+            <input
+              type="password"
+              name="{{ form.api_token.html_name }}"
+              id="{{ form.api_token.id_for_label }}"
+              class="t-input{% if form.api_token.errors %} is-error{% endif %}"
+              placeholder="pk_••••••••••••••••••••••••••••••••••••••••"
+              {% if form.api_token.value %}value="{{ form.api_token.value }}"{% endif %}
+              minlength="40"
+              autocomplete="off"
+              required
+            >
+          </div>
+          {% if form.api_token.errors %}
+            <p class="t-error">{{ form.api_token.errors|first }}</p>
+          {% endif %}
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div id="export-spinner" class="htmx-indicator" style="display: flex; align-items: center; gap: 10px; color: oklch(72% 0.18 346); font-size: 0.78rem; letter-spacing: 0.06em;">
+            <span>exporting</span>
+            <span class="cursor-blink"></span>
+          </div>
+          <button type="submit" class="t-btn">run export</button>
+        </div>
+
       </form>
+
     {% endif %}
+
   </div>
 </div>
 
