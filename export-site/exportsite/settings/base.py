@@ -42,6 +42,8 @@ INSTALLED_APPS = [
     "tailwind",
     "django.forms",
     "django_htmx",
+    "sesame",
+    "apps.accounts",
     "apps.theme",
     "django.contrib.admin",
     "django.contrib.auth",
@@ -153,3 +155,49 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Tailwind CSS
 TAILWIND_APP_NAME = "apps.theme"
+
+# ── Authentication ───────────────────────────────────────────────────────────
+
+AUTHENTICATION_BACKENDS = [
+    "apps.accounts.backends.EmailBackend",
+    "sesame.backends.ModelBackend",
+    "django.contrib.auth.backends.ModelBackend",  # keeps /admin/ login working
+]
+
+LOGIN_URL = "/accounts/login/"
+LOGIN_REDIRECT_URL = "/home/"
+LOGOUT_REDIRECT_URL = "/"
+
+SESAME_MAX_AGE = 900  # 15-minute magic links
+SESAME_ONE_TIME = True  # Invalidate token after first use
+
+# ── Lemon Squeezy ────────────────────────────────────────────────────────────
+
+LEMON_SQUEEZY_WEBHOOK_SECRET = env("LEMON_SQUEEZY_WEBHOOK_SECRET", default="change-me")
+
+CREDIT_PACKAGES = [
+    {
+        "id": "starter",
+        "label": "Starter",
+        "credits": 20,
+        "price_usd": 5,
+        "variant_id": env("LS_VARIANT_STARTER", default=""),
+        "product_id": env("LS_PRODUCT_STARTER", default=""),
+    },
+    {
+        "id": "standard",
+        "label": "Standard",
+        "credits": 50,
+        "price_usd": 10,
+        "variant_id": env("LS_VARIANT_STANDARD", default=""),
+        "product_id": env("LS_PRODUCT_STANDARD", default=""),
+    },
+    {
+        "id": "pro",
+        "label": "Pro",
+        "credits": 120,
+        "price_usd": 20,
+        "variant_id": env("LS_VARIANT_PRO", default=""),
+        "product_id": env("LS_PRODUCT_PRO", default=""),
+    },
+]
