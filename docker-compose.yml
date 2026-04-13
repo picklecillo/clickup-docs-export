@@ -3,8 +3,12 @@ services:
     build: .
     ports:
       - "8000:8000"
+    volumes:
+      - .:/app
+      - /app/.venv
     environment:
       ENV: development
-      SECRET_KEY: im-a-secret-123
+      SECRET_KEY: ${SECRET_KEY}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
       DEBUG: True
 

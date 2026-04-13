@@ -31,8 +31,6 @@ INTERNAL_IPS = [
     "127.0.0.1",
 ]
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
-
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 TEMPLATES[0]["OPTIONS"]["debug"] = DEBUG
@@ -55,3 +53,8 @@ DEBUG_TOOLBAR_PANELS = [
     "debug_toolbar.panels.redirects.RedirectsPanel",
     "debug_toolbar.panels.profiling.ProfilingPanel",
 ]
+
+# Docker doesn't use 127.0.0.1 as the client IP, so bypass the IP check in DEBUG mode
+DEBUG_TOOLBAR_CONFIG = {
+    "SHOW_TOOLBAR_CALLBACK": lambda request: DEBUG,
+}

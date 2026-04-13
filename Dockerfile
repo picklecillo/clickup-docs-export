@@ -27,7 +27,7 @@ COPY . .
 
 # Collect static files using the default development settings,
 # which has a built-in SECRET_KEY (no .env required at build time)
-RUN uv run --project export-site python export-site/manage.py tailwind install && \
+RUN export SECRET_KEY=build && uv run --project export-site python export-site/manage.py tailwind install && \
     uv run --project export-site python export-site/manage.py tailwind build && \
     uv run --project export-site python export-site/manage.py collectstatic --noinput
 
