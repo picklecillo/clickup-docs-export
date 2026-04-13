@@ -1,52 +1,174 @@
 {% extends "accounts/base.html" %}
 
-{% block title_suffix %} — Buy Credits{% endblock %}
-
-{% block logo_href %}/home/{% endblock %}
-
-{% block header_nav %}
-  <a href="/accounts/" class="nav-link">Account</a>
-  <a href="/home/" class="nav-link">Tools</a>
-{% endblock %}
+{% block title %}buy credits — clickup → md{% endblock %}
 
 {% block extra_head %}
-<style type="text/tailwindcss">
-  .page-wrap { flex: 1; max-width: 740px; width: 100%; margin: 3rem auto; padding: 0 1.5rem; }
-  .page-title { font-family: 'DM Serif Display', serif; font-size: 2rem; margin: 0 0 0.5rem; }
-  .page-sub { font-size: 0.875rem; color: var(--ink-mid); margin: 0 0 2.5rem; }
-  .current-credits { display: inline-block; background: var(--gold-lt); color: var(--ink); padding: 0.2rem 0.6rem; border-radius: 2px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-left: 0.4rem; }
-  .packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
-  .pkg-card { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 1.75rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
-  .pkg-card.featured { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
-  .pkg-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-mid); }
-  .pkg-credits { font-family: 'DM Serif Display', serif; font-size: 2.25rem; line-height: 1; }
-  .pkg-credits small { font-family: 'Outfit', sans-serif; font-size: 0.8rem; color: var(--ink-mid); font-weight: 400; }
-  .pkg-price { font-size: 1.1rem; font-weight: 600; color: var(--ink-mid); }
-  .pkg-cta { display: block; background: var(--ink); color: var(--cream); font-family: 'Outfit', sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.75rem; border-radius: 3px; text-decoration: none; text-align: center; margin-top: auto; }
-  .pkg-cta:hover { background: var(--ink-mid); }
-  .pkg-card.featured .pkg-cta { background: var(--gold); color: var(--ink); }
-  .pkg-card.featured .pkg-cta:hover { background: #b8952e; }
-  .note { font-size: 0.75rem; color: var(--ink-mid); margin-top: 2rem; opacity: 0.7; }
+<style>
+  .buy-wrap {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .buy-header {
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .buy-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: oklch(50% 0.03 277);
+    margin-bottom: 10px;
+  }
+
+  .buy-heading span {
+    color: oklch(72% 0.18 346);
+  }
+
+  .buy-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: oklch(50% 0.03 277);
+  }
+
+  .buy-credits-badge {
+    display: inline-block;
+    color: oklch(72% 0.18 346);
+    font-weight: 700;
+  }
+
+  /* Packages grid inside the terminal body */
+  .pkg-grid {
+    background: oklch(17% 0.018 277);
+    padding: 28px 32px 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+  }
+
+  .pkg-card {
+    background: oklch(22% 0.02 277);
+    border: 1px solid oklch(33% 0.03 277);
+    border-radius: 6px;
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .pkg-card.featured {
+    border-color: oklch(72% 0.18 346);
+    box-shadow: 0 0 0 1px oklch(72% 0.18 346 / 0.4),
+                0 0 24px oklch(72% 0.18 346 / 0.08);
+  }
+
+  .pkg-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: oklch(65% 0.14 301);
+  }
+
+  .pkg-credits {
+    font-size: 2rem;
+    line-height: 1;
+    color: oklch(96% 0.007 106);
+  }
+
+  .pkg-credits small {
+    font-size: 0.7rem;
+    color: oklch(45% 0.025 277);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+  }
+
+  .pkg-price {
+    font-size: 0.85rem;
+    color: oklch(55% 0.025 277);
+    letter-spacing: 0.06em;
+  }
+
+  .pkg-cta {
+    display: block;
+    margin-top: auto;
+    text-align: center;
+    text-decoration: none;
+    background: oklch(72% 0.18 346);
+    color: oklch(14% 0.036 346);
+    border-radius: 5px;
+    padding: 9px 16px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .pkg-cta:hover {
+    background: oklch(80% 0.18 346);
+    box-shadow: 0 0 16px oklch(72% 0.18 346 / 0.35);
+  }
+
+  .pkg-card:not(.featured) .pkg-cta {
+    background: transparent;
+    color: oklch(72% 0.18 346);
+    border: 1px solid oklch(38% 0.04 277);
+  }
+
+  .pkg-card:not(.featured) .pkg-cta:hover {
+    border-color: oklch(72% 0.18 346);
+    box-shadow: none;
+  }
+
+  .buy-note {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: oklch(35% 0.02 277);
+    text-align: center;
+    padding: 0 2rem;
+  }
 </style>
 {% endblock %}
 
 {% block content %}
-  <div class="page-wrap">
-    <h1 class="page-title">Buy credits</h1>
-    <p class="page-sub">
-      You have <span class="current-credits">{{ current_credits }} credits</span> remaining.
-      Each tool use costs 1 credit.
-    </p>
-    <div class="packages">
-      {% for pkg in packages %}
-        <div class="pkg-card {% if pkg.id == 'standard' %}featured{% endif %}">
-          <div class="pkg-label">{{ pkg.label }}</div>
-          <div class="pkg-credits">{{ pkg.credits }} <small>credits</small></div>
-          <div class="pkg-price">${{ pkg.price_usd }}</div>
-          <a href="{{ pkg.checkout_url }}" class="pkg-cta">Buy now</a>
-        </div>
-      {% endfor %}
+  <div class="buy-wrap">
+
+    <div class="buy-header">
+      <h1 class="buy-heading">buy <span>credits</span></h1>
+      <p class="buy-sub">
+        you have <span class="buy-credits-badge">{{ current_credits }} credits</span> remaining
+        &mdash; each export page costs 1 credit
+      </p>
     </div>
-    <p class="note">Payments processed securely by Lemon Squeezy. Credits are added to your account immediately after payment.</p>
+
+    <div class="terminal-window">
+      <div class="terminal-titlebar">
+        <span class="terminal-dot" style="background:#ff5f57;"></span>
+        <span class="terminal-dot" style="background:#febc2e;"></span>
+        <span class="terminal-dot" style="background:#28c840;"></span>
+        <span class="terminal-title">buy.sh</span>
+      </div>
+      <div class="pkg-grid">
+        {% for pkg in packages %}
+          <div class="pkg-card {% if pkg.id == 'standard' %}featured{% endif %}">
+            <div class="pkg-label">{{ pkg.label }}</div>
+            <div class="pkg-credits">{{ pkg.credits }} <small>credits</small></div>
+            <div class="pkg-price">${{ pkg.price_usd }}</div>
+            <a href="{{ pkg.checkout_url }}" class="pkg-cta">Buy now</a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <p class="buy-note">
+      payments processed by Lemon Squeezy &mdash; credits added instantly after payment
+    </p>
+
   </div>
 {% endblock %}
