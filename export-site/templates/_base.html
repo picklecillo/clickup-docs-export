@@ -222,7 +222,14 @@
       <span style="color: oklch(72% 0.18 346); font-size: 0.85rem;">❯_</span>
       <span style="color: oklch(55% 0.03 277); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;">clickup-to-md</span>
     </div>
-    <div class="navbar-end">
+    <div class="navbar-end" style="gap: 1.5rem;">
+      {% if user.is_authenticated %}
+        <a href="{% url 'account' %}" style="color: oklch(65% 0.14 301); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;" onmouseover="this.style.color='oklch(80% 0.14 301)'" onmouseout="this.style.color='oklch(65% 0.14 301)'">{{ user.email }}</a>
+        <a href="{% url 'logout' %}" style="color: oklch(40% 0.025 277); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;" onmouseover="this.style.color='oklch(60% 0.025 277)'" onmouseout="this.style.color='oklch(40% 0.025 277)'">logout</a>
+      {% else %}
+        <a href="{% url 'login' %}" style="color: oklch(65% 0.14 301); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;" onmouseover="this.style.color='oklch(80% 0.14 301)'" onmouseout="this.style.color='oklch(65% 0.14 301)'">login</a>
+        <a href="{% url 'register' %}" style="color: oklch(72% 0.18 346); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;" onmouseover="this.style.color='oklch(85% 0.18 346)'" onmouseout="this.style.color='oklch(72% 0.18 346)'">register</a>
+      {% endif %}
       <span style="color: oklch(40% 0.025 277); font-size: 0.65rem; letter-spacing: 0.1em;">v0.1.0</span>
     </div>
   </div>

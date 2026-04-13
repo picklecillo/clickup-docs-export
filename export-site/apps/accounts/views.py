@@ -29,7 +29,7 @@ SIGNUP_CREDITS = 10
 
 def register(request):
     if request.user.is_authenticated:
-        return redirect('/home/')
+        return redirect('/')
     if request.method == 'POST':
         form = RegisterForm(request.POST)
         if form.is_valid():
@@ -47,7 +47,7 @@ def register(request):
                 tx_type=CreditTransaction.TxType.SIGNUP_BONUS,
             )
             login(request, user, backend='apps.accounts.backends.EmailBackend')
-            return redirect('/home/')
+            return redirect('/')
     else:
         form = RegisterForm()
     return render(request, 'accounts/register.html', {'form': form})
@@ -57,7 +57,7 @@ def register(request):
 
 def login_view(request):
     if request.user.is_authenticated:
-        return redirect('/home/')
+        return redirect('/')
     error = None
     if request.method == 'POST':
         form = LoginForm(request.POST)
@@ -69,7 +69,7 @@ def login_view(request):
             )
             if user is not None:
                 login(request, user)
-                next_url = request.GET.get('next', '/home/')
+                next_url = request.GET.get('next', '/')
                 return redirect(next_url)
             error = "Invalid email or password."
     else:
@@ -128,7 +128,7 @@ def magic_link_login(request):
     if user is None:
         return render(request, 'accounts/magic_link_invalid.html', status=400)
     login(request, user, backend='sesame.backends.ModelBackend')
-    next_url = request.GET.get('next', '/home/')
+    next_url = request.GET.get('next', '/')
     return redirect(next_url)
 
 

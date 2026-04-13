@@ -43,15 +43,15 @@ INSTALLED_APPS = [
     "django.forms",
     "django_htmx",
     "sesame",
-    "apps.accounts",
-    "apps.theme",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "apps.theme",
     "apps.export",
+    "apps.accounts",
 ]
 
 MIDDLEWARE = [
@@ -68,24 +68,18 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "exportsite.urls"
 
-TEMPLATES_DIR = os.path.join(BASE_DIR, "templates")
-
 FORM_RENDERER = "django.forms.renderers.TemplatesSetting"
 
 TEMPLATES = [
     {
-        "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [
-            TEMPLATES_DIR,
-        ],
-        "APP_DIRS": True,
-        "OPTIONS": {
-            "context_processors": [
-                "django.template.context_processors.debug",
-                "django.template.context_processors.request",
-                "django.template.context_processors.media",
-                "django.contrib.auth.context_processors.auth",
-                "django.contrib.messages.context_processors.messages",
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [BASE_DIR / 'templates'],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
             ],
         },
     },
@@ -98,12 +92,12 @@ LOGGING_CONFIG = None  # Needed to use `logging.config.dictConfig` manually
 logging_config.dictConfig(LOGGING)
 
 # Database
-# https://docs.djangoproject.com/en/5.1/ref/settings/#databases
+# https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': env("DATABASE_PATH", default=BASE_DIR / 'db.sqlite3'),
     }
 }
 
