@@ -27,9 +27,9 @@ export: ## Export ClickUp workspace docs
 test: ## Test the code with pytest
 	@echo "Running pytest..."
 	@echo "Testing clickup-exporter"
-	@uv run --project clickup-exporter pytest -s
+	@uv run --project clickup-exporter pytest clickup-exporter/src/tests -s
 	@echo "Testing export-site"
-	@uv run --project export-site pytest -s
+	@cd export-site && DJANGO_SETTINGS_MODULE=exportsite.settings.development SECRET_KEY=django-insecure-test-key uv run pytest -s
 # 	@uv run python -m pytest --cov --cov-config=pyproject.toml --cov-report=xml
 
 .PHONY: build-css

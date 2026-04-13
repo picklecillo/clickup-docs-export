@@ -46,4 +46,7 @@ packages = ["exportsite"]
 [tool.uv.sources]
 clickup-exporter = { workspace = true }
 
+[tool.pytest.ini_options]
+testpaths = ["export-site"]
+DJANGO_SETTINGS_MODULE = "exportsite.settings.development"
 

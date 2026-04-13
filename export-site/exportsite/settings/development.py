@@ -4,6 +4,7 @@ from .base import *  # noqa: F403
 from .base import (
     INSTALLED_APPS,
     TEMPLATES,
+    ALLOWED_HOSTS,
 )
 from .base import (
     MIDDLEWARE as BASE_MIDDLEWARE,
@@ -11,7 +12,7 @@ from .base import (
 
 SECRET_KEY = "django-insecure-ri5q9--d-dfjhfbvhhd--r610hy_&0!2b+(=(tn@w1s$#_n48("  # noqa: S105
 
-TESTING = "test" in sys.argv
+TESTING = "test" in sys.argv or "pytest" in sys.modules
 DEBUG = True
 
 if not TESTING:
@@ -31,7 +32,13 @@ INTERNAL_IPS = [
     "127.0.0.1",
 ]
 
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+ALLOWED_HOSTS += ['testserver']
+
+EMAIL_BACKEND = (
+    "django.core.mail.backends.locmem.EmailBackend"
+    if TESTING
+    else "django.core.mail.backends.console.EmailBackend"
+)
 
 TEMPLATES[0]["OPTIONS"]["debug"] = DEBUG
 

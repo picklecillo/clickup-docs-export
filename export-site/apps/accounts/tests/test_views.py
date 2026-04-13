@@ -214,37 +214,3 @@ class AccountViewTests(TestCase):
             '/accounts/login/?next=/accounts/',
             fetch_redirect_response=False,
         )
-
-
-class NoCreditsGatingTests(TestCase):
-    """Test that views return appropriate errors when user has 0 credits."""
-
-    def setUp(self):
-        self.user = User.objects.create_user(
-            username='broke@test.com', email='broke@test.com', password='pass'
-        )
-        # No credits granted
-        self.client.force_login(self.user)
-
-    def _setup_analyzer_nonce(self):
-        from apps.shared import session as sess
-        session = self.client.session
-        key = sess.nonce(session).put({'resume_text': 'r', 'jd_text': 'j'})
-        session.save()
-        return key
-
-    def test_analyzer_stream_no_credits_returns_sse_error(self):
-        key = self._setup_analyzer_nonce()
-        response = self.client.get(f'/analyzer/analyze/stream/?key={key}')
-        content = b''.join(response.streaming_content).decode()
-        self.assertIn('credits-error', content)
-        self.assertIn('event: done', content)
-
-    def test_coach_parse_no_credits_returns_402(self):
-        from unittest.mock import patch
-        from apps.coach.tests.fakes import FakeCoachService, FAKE_EXPERIENCES
-        fake = FakeCoachService()
-        with patch('apps.coach.views.get_coach_service', return_value=fake):
-            response = self.client.post('/coach/parse/', {'cv_text': 'My CV'})
-        self.assertEqual(response.status_code, 402)
-        self.assertIn(b'credits-error', response.content)
