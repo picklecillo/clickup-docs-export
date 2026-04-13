@@ -8,37 +8,33 @@
     </span>
   </div>
 
-  <div class="terminal-body flex flex-col">
+  <div class="terminal-body">
 
     {% if export_done %}
 
-      <div style="font-size: 0.8rem; line-height: 1.9;">
+      <div class="text-sm" style="line-height: 1.9;">
         <p class="success-line" style="color: oklch(50% 0.025 277);">
           $ ./export.sh --workspace {{ workspace_id }}
         </p>
-        <p class="success-line" style="color: oklch(87% 0.22 148);">
-          ✓ &nbsp;docs fetched
-        </p>
-        <p class="success-line" style="color: oklch(87% 0.22 148);">
-          ✓ &nbsp;markdown written
-        </p>
-        <p class="success-line" style="color: oklch(87% 0.22 148);">
-          ✓ &nbsp;archive created
-        </p>
-        <div class="success-line" style="margin-top: 24px; padding-top: 20px; border-top: 1px solid oklch(30% 0.025 277); display: flex; align-items: center; justify-content: space-between;">
-          <span style="color: oklch(50% 0.025 277); font-size: 0.7rem; letter-spacing: 0.1em;">
+        <p class="success-line" style="color: oklch(87% 0.22 148);">✓ &nbsp;docs fetched</p>
+        <p class="success-line" style="color: oklch(87% 0.22 148);">✓ &nbsp;markdown written</p>
+        <p class="success-line" style="color: oklch(87% 0.22 148);">✓ &nbsp;archive created</p>
+        <div class="success-line flex items-center justify-between mt-6 pt-5" style="border-top: 1px solid oklch(30% 0.025 277);">
+          <span class="text-xs tracking-widest" style="color: oklch(50% 0.025 277);">
             {{ workspace_id }}_export.zip
           </span>
-          <a href="/export/download/" class="t-btn">↓ &nbsp;download</a>
+          <a href="/export/download/" class="btn btn-sm" style="background: oklch(72% 0.18 346); color: oklch(14% 0.036 346); border: none; font-size: 0.75rem; letter-spacing: 0.12em;">
+            ↓ &nbsp;download
+          </a>
         </div>
       </div>
 
     {% else %}
 
-      <form style="width: 100%;" hx-post="export/" hx-target="#export-widget" hx-indicator="#export-spinner">
+      <form hx-post="export/" hx-target="#export-widget" hx-indicator="#export-spinner">
 
-        <div class="t-field">
-          <label class="t-label" for="{{ form.workspace_id.id_for_label }}">workspace_id</label>
+        <fieldset class="fieldset p-0 border-0 mb-5">
+          <label class="label pb-2" for="{{ form.workspace_id.id_for_label }}" style="color: oklch(65% 0.14 301); font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;">workspace_id</label>
           <div class="t-input-wrap">
             <span class="t-prompt">❯</span>
             <input
@@ -55,12 +51,12 @@
             >
           </div>
           {% if form.workspace_id.errors %}
-            <p class="t-error">{{ form.workspace_id.errors|first }}</p>
+            <p class="label pt-1" style="color: oklch(68% 0.2 24); font-size: 0.7rem;">{{ form.workspace_id.errors|first }}</p>
           {% endif %}
-        </div>
+        </fieldset>
 
-        <div class="t-field" style="margin-bottom: 28px;">
-          <label class="t-label" for="{{ form.api_token.id_for_label }}">api_token</label>
+        <fieldset class="fieldset p-0 border-0 mb-7">
+          <label class="label pb-2" for="{{ form.api_token.id_for_label }}" style="color: oklch(65% 0.14 301); font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;">api_token</label>
           <div class="t-input-wrap">
             <span class="t-prompt">❯</span>
             <input
@@ -76,16 +72,16 @@
             >
           </div>
           {% if form.api_token.errors %}
-            <p class="t-error">{{ form.api_token.errors|first }}</p>
+            <p class="label pt-1" style="color: oklch(68% 0.2 24); font-size: 0.7rem;">{{ form.api_token.errors|first }}</p>
           {% endif %}
-        </div>
+        </fieldset>
 
         <div style="display: flex; align-items: center; justify-content: space-between;">
           <div id="export-spinner" class="htmx-indicator" style="display: flex; align-items: center; gap: 10px; color: oklch(72% 0.18 346); font-size: 0.78rem; letter-spacing: 0.06em;">
             <span>exporting</span>
             <span class="cursor-blink"></span>
           </div>
-          <button type="submit" class="t-btn">run export</button>
+          <button type="submit" class="t-btn" style="margin-top: 10px;">run export</button>
         </div>
 
       </form>

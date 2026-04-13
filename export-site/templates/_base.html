@@ -215,21 +215,30 @@
   {% block extra_head %}{% endblock %}
 </head>
 
-<body class="min-h-screen" hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'>
+<body style="min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto;" hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'>
 
-  <header style="border-bottom: 1px solid oklch(33% 0.03 277);">
-    <div class="max-w-3xl mx-auto px-8 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span style="color: oklch(72% 0.18 346); font-size: 0.85rem;">❯_</span>
-        <span style="color: oklch(55% 0.03 277); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;">clickup-to-md</span>
-      </div>
+  <div class="navbar px-8" style="border-bottom: 1px solid oklch(33% 0.03 277);">
+    <div class="navbar-start gap-3">
+      <span style="color: oklch(72% 0.18 346); font-size: 0.85rem;">❯_</span>
+      <span style="color: oklch(55% 0.03 277); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;">clickup-to-md</span>
+    </div>
+    <div class="navbar-end">
       <span style="color: oklch(40% 0.025 277); font-size: 0.65rem; letter-spacing: 0.1em;">v0.1.0</span>
     </div>
-  </header>
+  </div>
 
-  <main class="flex-1 flex flex-col items-center justify-center px-8 py-16">
+  <main style="display: flex; align-items: center; justify-content: center; padding: 4rem 0;">
     {% block main %}{% endblock %}
   </main>
+
+  <div class="navbar px-8" style="border-top: 1px solid oklch(33% 0.03 277);">
+    <div class="navbar-start">
+      <span style="color: oklch(40% 0.025 277); font-size: 0.65rem; letter-spacing: 0.1em;">&copy; 2026 ClickDocs</span>
+    </div>
+    <div class="navbar-end">
+      <span style="color: oklch(40% 0.025 277); font-size: 0.65rem; letter-spacing: 0.1em;">Made with &hearts; in Chile</span>
+    </div>
+  </div>
 
 </body>
 </html>
