@@ -9,14 +9,14 @@ dockerfile = 'Dockerfile'
   PORT = "8000"
   DEBUG = "False"
   ENV = "production"
-  ALLOWED_HOSTS = ".fly.dev"
   UV_NO_SYNC = "1"
 
-[processes]
-  app = "uv run gunicorn exportsite.wsgi:application --bind 0.0.0.0:8000 --workers 1"
+[mounts]
+  source = "docsup_data"
+  destination = "/data"
 
-# [deploy]
-  # release_command = "sh -c 'for i in 1 2 3 4 5; do uv run python manage.py migrate --noinput && exit 0; echo \"Retry $i...\"; sleep 5; done; exit 1'"
+[processes]
+  app = "./entrypoint.sh"
 
 [[services]]
   http_checks = []
