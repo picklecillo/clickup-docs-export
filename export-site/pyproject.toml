@@ -31,6 +31,7 @@ dev = [
     "ruff>=0.8.6",
     "pdbeditorsupport>=0.4.0",
     "gunicorn>=23.0.0",
+    "pytest-django>=4.12.0",
 ]
 
 [project.scripts]
@@ -47,6 +48,5 @@ packages = ["exportsite"]
 clickup-exporter = { workspace = true }
 
 [tool.pytest.ini_options]
-testpaths = ["export-site"]
 DJANGO_SETTINGS_MODULE = "exportsite.settings.development"
 
