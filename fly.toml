@@ -10,7 +10,7 @@ dockerfile = 'Dockerfile'
   DEBUG = "False"
   ENV = "production"
   UV_NO_SYNC = "1"
-  DJANGO_SETTINGS_MODULE = "export-site.settings.production"
+  DJANGO_SETTINGS_MODULE = "exportsite.settings.production"
 
 [mounts]
   source = "docsup_data"
