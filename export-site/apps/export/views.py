@@ -1,7 +1,10 @@
 import os
+import shutil
+import uuid
 
 from clickup_exporter.commands import export as export_command
 from clickup_exporter.settings.config import Config
+from django.conf import settings
 from django.http import FileResponse, Http404, HttpRequest
 from django.views.generic import TemplateView, View
 from django_htmx.middleware import HtmxDetails
@@ -53,7 +56,20 @@ class ExportWidgetView(TemplateView):
 
         if form.is_valid():
             data = form.cleaned_data
-            config = Config(**data)
+
+            # Clean up the previous export before starting a new one.
+            prev_zip = request.session.get("export_zip_path")
+            prev_dir = request.session.get("export_dir")
+            if prev_zip:
+                try:
+                    os.unlink(prev_zip)
+                except OSError:
+                    pass
+            if prev_dir:
+                shutil.rmtree(prev_dir, ignore_errors=True)
+
+            export_dir = settings.MEDIA_ROOT / "exports" / str(uuid.uuid4())
+            config = Config(**data, export_dir=str(export_dir))
 
             try:
                 balance = UserProfile.objects.get(user=request.user).credits
@@ -68,6 +84,7 @@ class ExportWidgetView(TemplateView):
             remaining_credits = balance - pages_exported
 
             request.session["export_zip_path"] = zip_path
+            request.session["export_dir"] = str(export_dir)
             request.session["export_workspace_id"] = data["workspace_id"]
 
             response = self.render_to_response({
