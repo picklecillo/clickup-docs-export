@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 def export(config: Config, page_limit: int | None = None):
     logger.info("Running Clickup docs export for workspace %s", config.workspace_id)
 
-    clickup_reader = ClickupReader(workspace_id=config.workspace_id)
+    clickup_reader = ClickupReader(workspace_id=config.workspace_id, config=config)
     clickup_reader.read_all_pages()
 
     all_pages = clickup_reader.pages

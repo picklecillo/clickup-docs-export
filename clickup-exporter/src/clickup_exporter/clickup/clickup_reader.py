@@ -3,12 +3,12 @@ from clickup_exporter.clickup.pages import Page
 
 
 class ClickupReader:
-    def __init__(self, workspace_id, *args, **kwargs):
+    def __init__(self, workspace_id, config=None, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
         self.workspace_id = workspace_id
         self.pages = {}
-        self.api_client = ClickupAPIClient()
+        self.api_client = ClickupAPIClient(config=config)
 
     def get_root_docs(self):
         all_docs = []

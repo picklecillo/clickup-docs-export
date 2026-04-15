@@ -21,8 +21,8 @@ class ClickupAPIClient:
 
     config = None
 
-    def __init__(self):
-        self.config = Config()
+    def __init__(self, config: Config | None = None):
+        self.config = config if config is not None else Config()
 
     def _url(self, url: str) -> str:
         return urljoin(self.config.base_url, url)

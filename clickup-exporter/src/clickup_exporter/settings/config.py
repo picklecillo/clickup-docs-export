@@ -14,7 +14,7 @@ class Config:
     default_export_dir = "tmp/export/"
 
     def __init__(self, **kwargs):
-        logger.info('init Config with kwargs:', kwargs)
+        logger.info('init Config with kwargs: %s', kwargs)
         self.workspace_id = kwargs.get(
             "workspace_id", EnvConfig.clickup_workspace_id
         )
