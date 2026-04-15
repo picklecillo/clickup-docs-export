@@ -25,9 +25,9 @@ class RegisterViewTests(TestCase):
         self._post()
         self.assertTrue(User.objects.filter(email='user@test.com').exists())
 
-    def test_valid_registration_redirects_to_home(self):
+    def test_valid_registration_redirects_to_root(self):
         response = self._post()
-        self.assertRedirects(response, '/home/', fetch_redirect_response=False)
+        self.assertRedirects(response, '/', fetch_redirect_response=False)
 
     def test_valid_registration_creates_profile(self):
         self._post()
@@ -66,7 +66,7 @@ class RegisterViewTests(TestCase):
         user = User.objects.create_user(username='x@test.com', email='x@test.com', password='pass')
         self.client.force_login(user)
         response = self.client.get('/accounts/register/')
-        self.assertRedirects(response, '/home/', fetch_redirect_response=False)
+        self.assertRedirects(response, '/', fetch_redirect_response=False)
 
 
 class LoginViewTests(TestCase):
@@ -87,12 +87,12 @@ class LoginViewTests(TestCase):
         response = self.client.get('/accounts/')
         self.assertEqual(response.status_code, 200)
 
-    def test_valid_credentials_redirects_to_home(self):
+    def test_valid_credentials_redirects_to_root(self):
         response = self.client.post('/accounts/login/', {
             'email': 'login@test.com',
             'password': 'Str0ng!pass',
         })
-        self.assertRedirects(response, '/home/', fetch_redirect_response=False)
+        self.assertRedirects(response, '/', fetch_redirect_response=False)
 
     def test_valid_credentials_with_next_redirects_to_next(self):
         response = self.client.post('/accounts/login/?next=/analyzer/', {
@@ -168,7 +168,7 @@ class MagicLinkTests(TestCase):
         import sesame.utils
         params = urlencode(sesame.utils.get_parameters(self.user))
         response = self.client.get(f'/accounts/magic-link/login/?{params}')
-        self.assertRedirects(response, '/home/', fetch_redirect_response=False)
+        self.assertRedirects(response, '/', fetch_redirect_response=False)
         # Confirm the user is now logged in
         account_response = self.client.get('/accounts/')
         self.assertEqual(account_response.status_code, 200)
