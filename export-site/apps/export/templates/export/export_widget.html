@@ -1,14 +1,11 @@
 <div class="terminal-window">
-  <div class="terminal-titlebar">
-    <span class="terminal-dot" style="background: oklch(68% 0.2 24 / 0.7);"></span>
-    <span class="terminal-dot" style="background: oklch(83% 0.13 66 / 0.7);"></span>
-    <span class="terminal-dot" style="background: oklch(87% 0.22 148 / 0.7);"></span>
-    <span class="terminal-title">
-      {% if export_done %}export.sh — done
-      {% elif no_credits or auth_required %}export.sh — error
-      {% else %}export.sh{% endif %}
-    </span>
-  </div>
+  {% if export_done %}
+    {% include "components/terminal_titlebar.html" with title="export.sh — done" %}
+  {% elif no_credits or auth_required %}
+    {% include "components/terminal_titlebar.html" with title="export.sh — error" %}
+  {% else %}
+    {% include "components/terminal_titlebar.html" with title="export.sh" %}
+  {% endif %}
 
   <div class="terminal-body">
 

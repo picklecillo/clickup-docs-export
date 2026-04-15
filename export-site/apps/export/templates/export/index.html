@@ -5,14 +5,7 @@
 {% block main %}
 
 <div class="w-1/3 min-w-80">
-  <div style="margin-bottom: 48px; text-align: center;">
-    <h1 style="font-family: 'Bebas Neue', sans-serif; font-size: 4rem; letter-spacing: 0.06em; line-height: 1; color: oklch(50% 0.03 277); margin-bottom: 10px;">
-      clickup docs <span style="color: oklch(72% 0.18 346);">→</span> md
-    </h1>
-    <p class="text-xs tracking-widest uppercase" style="color: oklch(50% 0.03 277);">
-      export ClickUp workspace docs as markdown files
-    </p>
-  </div>
+  {% include "components/page_heading.html" with heading_prefix="clickup docs" heading_accent="→" heading_suffix="md" subheading="export ClickUp workspace docs as markdown files" %}
 
   {% if not user.is_authenticated %}
   <div style="text-align: center; margin-bottom: 32px;">
@@ -25,12 +18,7 @@
 
   <section id="export-widget" hx-get="export/" hx-trigger="load delay:300ms">
     <div class="terminal-window">
-      <div class="terminal-titlebar">
-        <span class="terminal-dot" style="background: oklch(68% 0.2 24 / 0.7);"></span>
-        <span class="terminal-dot" style="background: oklch(83% 0.13 66 / 0.7);"></span>
-        <span class="terminal-dot" style="background: oklch(87% 0.22 148 / 0.7);"></span>
-        <span class="terminal-title">export.sh — loading</span>
-      </div>
+      {% include "components/terminal_titlebar.html" with title="export.sh — loading" %}
       <div class="terminal-body flex items-center justify-center" style="min-height: 180px;">
         <div class="flex items-center gap-3" style="color: oklch(55% 0.03 277); font-size: 0.8rem; letter-spacing: 0.05em;">
           <span>initializing</span>

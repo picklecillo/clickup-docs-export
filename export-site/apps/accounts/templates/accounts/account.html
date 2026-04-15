@@ -110,12 +110,7 @@
 
     <!-- Credits card -->
     <div class="terminal-window">
-      <div class="terminal-titlebar">
-        <span class="terminal-dot" style="background:#ff5f57;"></span>
-        <span class="terminal-dot" style="background:#febc2e;"></span>
-        <span class="terminal-dot" style="background:#28c840;"></span>
-        <span class="terminal-title">account.sh</span>
-      </div>
+      {% include "components/terminal_titlebar.html" with title="account.sh" %}
       <div class="credits-body">
         <div>
           <div class="credits-label">Credits remaining</div>
@@ -128,12 +123,7 @@
 
     <!-- Transactions table -->
     <div class="terminal-window">
-      <div class="terminal-titlebar">
-        <span class="terminal-dot" style="background:#ff5f57;"></span>
-        <span class="terminal-dot" style="background:#febc2e;"></span>
-        <span class="terminal-dot" style="background:#28c840;"></span>
-        <span class="terminal-title">transactions.log</span>
-      </div>
+      {% include "components/terminal_titlebar.html" with title="transactions.log" %}
       <div class="tx-body">
         <div class="tx-section-label">Recent transactions</div>
         {% if transactions %}

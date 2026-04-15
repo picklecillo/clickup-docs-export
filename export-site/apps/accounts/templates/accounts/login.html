@@ -5,22 +5,10 @@
 {% block main %}
 
 <div class="w-1/3 min-w-80">
-  <div style="margin-bottom: 48px; text-align: center;">
-    <h1 style="font-family: 'Bebas Neue', sans-serif; font-size: 4rem; letter-spacing: 0.06em; line-height: 1; color: oklch(50% 0.03 277); margin-bottom: 10px;">
-      sign <span style="color: oklch(72% 0.18 346);">in</span>
-    </h1>
-    <p class="text-xs tracking-widest uppercase" style="color: oklch(50% 0.03 277);">
-      welcome back
-    </p>
-  </div>
+  {% include "components/page_heading.html" with heading_prefix="sign" heading_accent="in" subheading="welcome back" %}
 
   <div class="terminal-window">
-    <div class="terminal-titlebar">
-      <span class="terminal-dot" style="background: oklch(68% 0.2 24 / 0.7);"></span>
-      <span class="terminal-dot" style="background: oklch(83% 0.13 66 / 0.7);"></span>
-      <span class="terminal-dot" style="background: oklch(87% 0.22 148 / 0.7);"></span>
-      <span class="terminal-title">login.sh</span>
-    </div>
+    {% include "components/terminal_titlebar.html" with title="login.sh" %}
 
     <div class="terminal-body">
 
