@@ -28,7 +28,10 @@ class ClickupAPIClient:
         return urljoin(self.config.base_url, url)
 
     def _get(self, url: str) -> requests.Response:
-        return requests.get(self._url(url), headers=self.config.headers, timeout=10)
+        request_url = self._url(url)
+        logger.info('GET from %s', request_url)
+
+        return requests.get(request_url, headers=self.config.headers, timeout=10)
 
     def search_docs(self, workspace_id: str) -> dict:
         logger.info("Getting docs from workspace %s", workspace_id)

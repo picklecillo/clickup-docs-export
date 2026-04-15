@@ -1,4 +1,8 @@
+import logging
+
 from clickup_exporter.env_config import EnvConfig
+
+logger = logging.getLogger(__name__)
 
 
 class Config:
@@ -10,6 +14,7 @@ class Config:
     default_export_dir = "tmp/export/"
 
     def __init__(self, **kwargs):
+        logger.info('init Config with kwargs:', kwargs)
         self.workspace_id = kwargs.get(
             "workspace_id", EnvConfig.clickup_workspace_id
         )
