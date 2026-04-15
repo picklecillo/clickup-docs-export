@@ -1,7 +1,7 @@
 <div class="terminal-window">
   {% if export_done %}
     {% include "components/terminal_titlebar.html" with title="export.sh — done" %}
-  {% elif no_credits or auth_required %}
+  {% elif no_credits or auth_required or export_error %}
     {% include "components/terminal_titlebar.html" with title="export.sh — error" %}
   {% else %}
     {% include "components/terminal_titlebar.html" with title="export.sh" %}
@@ -60,6 +60,17 @@
         <p class="text-xs" style="color: oklch(50% 0.025 277);">
           You must be logged in to export.
           <a href="/accounts/login/" style="color: oklch(72% 0.18 346); text-decoration: underline;">Sign in</a>
+        </p>
+      </div>
+
+    {% elif export_error %}
+
+      <div class="text-sm" style="line-height: 1.9;">
+        <p style="color: oklch(68% 0.2 24); font-size: 0.8rem; margin-bottom: 16px;">
+          ✗ &nbsp;export failed
+        </p>
+        <p class="text-xs" style="color: oklch(50% 0.025 277);">
+          Could not fetch docs from ClickUp. Check your workspace ID and API token, then try again.
         </p>
       </div>
 

@@ -10,7 +10,7 @@ class ClickupReader:
         self.pages = {}
         self.api_client = ClickupAPIClient(config=config)
 
-    def get_root_docs(self):
+    def get_root_docs(self) -> list:
         all_docs = []
 
         results = self.api_client.search_docs(workspace_id=self.workspace_id)

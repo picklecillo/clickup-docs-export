@@ -2,6 +2,7 @@ import os
 import shutil
 import uuid
 
+from clickup_exporter.clickup.api_client import FailedSearchException
 from clickup_exporter.commands import export as export_command
 from clickup_exporter.settings.config import Config
 from django.conf import settings
@@ -76,7 +77,10 @@ class ExportWidgetView(TemplateView):
             except UserProfile.DoesNotExist:
                 balance = 0
 
-            zip_path, pages_exported, total_pages = export_command(config=config, page_limit=balance)
+            try:
+                zip_path, pages_exported, total_pages = export_command(config=config, page_limit=balance)
+            except FailedSearchException:
+                return self.render_to_response({**context, "export_error": True})
 
             if pages_exported > 0:
                 deduct_credit(request.user, amount=pages_exported, description=EXPORT_CREDIT_DESCRIPTION)

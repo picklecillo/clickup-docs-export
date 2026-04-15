@@ -9,6 +9,10 @@ from clickup_exporter.settings.config import Config
 logger = logging.getLogger(__name__)
 
 
+class FailedSearchException(Exception):
+    pass
+
+
 class ClickupAPIClient:
     """
     Clickup API Client
@@ -39,6 +43,9 @@ class ClickupAPIClient:
         url = Endpoints.search_docs
 
         response = self._get(url)
+
+        if response.status_code == 500:
+            raise FailedSearchException()
 
         # TODO: go thru following result pages ("next_cursor" key)
 
