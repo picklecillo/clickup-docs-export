@@ -143,6 +143,9 @@ STATIC_ROOT = BASE_DIR / "static"
 
 STATICFILES_DIRS = [BASE_DIR / "common_static"]
 
+# User-generated files (exports). Override in production to a persistent volume.
+MEDIA_ROOT = BASE_DIR / "tmp" / "media"
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 

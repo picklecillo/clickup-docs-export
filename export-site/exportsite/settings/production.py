@@ -1,5 +1,9 @@
+from pathlib import Path
+
 from .base import *  # noqa: F403
 from .base import DEBUG, ENV
+
+MEDIA_ROOT = Path("/data/media")
 
 
 if not DEBUG and ENV == "production":
