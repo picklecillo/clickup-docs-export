@@ -1,9 +1,12 @@
+import logging
 from urllib.parse import urljoin
 
 import requests
 
 from clickup_exporter.clickup.endpoints import Endpoints
 from clickup_exporter.settings.config import Config
+
+logger = logging.getLogger(__name__)
 
 
 class ClickupAPIClient:
@@ -28,7 +31,7 @@ class ClickupAPIClient:
         return requests.get(self._url(url), headers=self.config.headers, timeout=10)
 
     def search_docs(self, workspace_id: str) -> dict:
-        print(f"Getting docs from workspace {workspace_id}")
+        logger.info("Getting docs from workspace %s", workspace_id)
 
         url = Endpoints.search_docs
 
@@ -39,7 +42,7 @@ class ClickupAPIClient:
         return response.json()
 
     def get_doc_pages(self, doc_id: str) -> dict:
-        print(f"get doc pages for doc {doc_id}")
+        logger.debug("Getting doc pages for doc %s", doc_id)
         url = Endpoints.get_doc_pages.format(doc_id=doc_id)
 
         response = self._get(url)
@@ -47,7 +50,7 @@ class ClickupAPIClient:
         return response.json()
 
     def get_doc(self, doc_id: str) -> dict:
-        print(f"Getting doc {doc_id}")
+        logger.debug("Getting doc %s", doc_id)
         url = Endpoints.get_doc.format(doc_id=doc_id)
 
         response = self._get(url)
