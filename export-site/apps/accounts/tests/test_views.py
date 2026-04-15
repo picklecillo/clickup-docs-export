@@ -157,7 +157,7 @@ class MagicLinkTests(TestCase):
     def test_send_known_email_shows_sent_partial(self):
         response = self.client.post('/accounts/magic-link/send/', {'email': 'magic@test.com'})
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b'Check your inbox', response.content)
+        self.assertIn(b'check your inbox', response.content)
 
     def test_invalid_token_returns_400(self):
         response = self.client.get('/accounts/magic-link/login/?sesame=invalid-token')
