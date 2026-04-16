@@ -33,7 +33,7 @@ class ClickupReader:
             for page in doc.get("pages", []):
                 self._get_nested_pages(page, root_dir=doc_path)
 
-        page = Page.from_data(page_data=doc, parent_dir=root_dir)
+        page = Page.from_data(page_data=doc, parent_dir=doc_path)
         self.pages[page.file_path] = page
 
     def read_all_pages(self):
