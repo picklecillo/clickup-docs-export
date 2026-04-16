@@ -9,9 +9,10 @@ from clickup_exporter.writer.image_downloader import (
 )
 
 
-def _mock_response(content=b"imgdata", status=200):
+def _mock_response(content=b"imgdata", status=200, content_type="image/png"):
     resp = MagicMock()
     resp.content = content
+    resp.headers = {"Content-Type": content_type}
     resp.raise_for_status = MagicMock()
     if status >= 400:
         resp.raise_for_status.side_effect = requests.HTTPError(response=resp)
@@ -72,3 +73,44 @@ def test_filename_uses_penultimate_path_segment_for_uniqueness():
 
 def test_filename_single_segment_url():
     assert _local_filename("https://example.com/photo.jpg") == "photo.jpg"
+
+
+def test_extensionless_url_gets_extension_from_content_type(tmp_path):
+    """URLs like https://placehold.co/150x150 have no file extension.
+    The downloader should infer it from the Content-Type response header."""
+    url = "https://placehold.co/150x150"
+    content = f"![placeholder]({url})"
+
+    with patch("clickup_exporter.writer.image_downloader.requests.get") as mock_get:
+        mock_get.return_value = _mock_response(b"png_bytes", content_type="image/png")
+        result = download_and_localize(content, str(tmp_path))
+
+    assert "./150x150.png" in result
+    assert (tmp_path / "150x150.png").read_bytes() == b"png_bytes"
+
+
+def test_extensionless_url_jpeg_content_type(tmp_path):
+    url = "https://example.com/images/photo"
+    content = f"![img]({url})"
+
+    with patch("clickup_exporter.writer.image_downloader.requests.get") as mock_get:
+        mock_get.return_value = _mock_response(b"jpg_bytes", content_type="image/jpeg")
+        result = download_and_localize(content, str(tmp_path))
+
+    assert "./images_photo.jpg" in result
+    assert (tmp_path / "images_photo.jpg").exists()
+
+
+def test_extensionless_url_unknown_content_type_still_rewrites_url(tmp_path):
+    url = "https://example.com/asset"
+    content = f"![img]({url})"
+
+    with patch("clickup_exporter.writer.image_downloader.requests.get") as mock_get:
+        mock_get.return_value = _mock_response(b"data", content_type="application/octet-stream")
+        result = download_and_localize(content, str(tmp_path))
+
+    # URL is rewritten to a local path regardless of extension resolution
+    assert f"![]({url})" not in result
+    assert "./" in result
+    saved = list(tmp_path.iterdir())
+    assert len(saved) == 1 and saved[0].stem == "asset"

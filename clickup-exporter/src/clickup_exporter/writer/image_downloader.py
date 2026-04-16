@@ -1,3 +1,4 @@
+import mimetypes
 import os
 import re
 from urllib.parse import urlparse
@@ -40,6 +41,13 @@ def download_and_localize(content: str, dest_dir: str) -> str:
         try:
             resp = requests.get(url, timeout=15)
             resp.raise_for_status()
+            if not os.path.splitext(filename)[1]:
+                content_type = resp.headers.get("Content-Type", "").split(";")[0].strip()
+                ext = mimetypes.guess_extension(content_type) or ""
+                # mimetypes can return .jpe for jpeg — normalise
+                ext = {".jpe": ".jpg", ".jpeg": ".jpg"}.get(ext, ext)
+                filename = filename + ext
+                local_path = os.path.join(dest_dir, filename)
             with open(local_path, "wb") as fh:
                 fh.write(resp.content)
             return f"{prefix}./{filename}{suffix}"
