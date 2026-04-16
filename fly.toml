@@ -10,9 +10,10 @@ dockerfile = 'Dockerfile'
   DEBUG = "False"
   ENV = "production"
   UV_NO_SYNC = "1"
+  DATABASE_PATH = "/data/db.sqlite3"
   DJANGO_SETTINGS_MODULE = "exportsite.settings.production"
 
-[mounts]
+[[mounts]]
   source = "docsup_data"
   destination = "/data"
 
