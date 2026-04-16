@@ -81,6 +81,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'apps.accounts.context_processors.user_credits',
+                'apps.accounts.context_processors.google_analytics',
             ],
         },
     },
@@ -182,6 +183,10 @@ SESAME_ONE_TIME = True  # Invalidate token after first use
 # ── Lemon Squeezy ────────────────────────────────────────────────────────────
 
 LEMON_SQUEEZY_WEBHOOK_SECRET = env("LEMON_SQUEEZY_WEBHOOK_SECRET", default="change-me")
+
+# ── Analytics ─────────────────────────────────────────────────────────────────
+
+GOOGLE_ANALYTICS_ID = env("GOOGLE_ANALYTICS_ID", default="")
 
 CREDIT_PACKAGES = [
     {

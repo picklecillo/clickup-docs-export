@@ -1,4 +1,10 @@
+from django.conf import settings
+
 from .models import UserProfile
+
+
+def google_analytics(request):
+    return {'ga_measurement_id': settings.GOOGLE_ANALYTICS_ID}
 
 
 def user_credits(request):

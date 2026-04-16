@@ -26,7 +26,7 @@
         {% if truncated %}
         <p class="success-line text-xs" style="color: oklch(83% 0.13 66); margin-top: 4px;">
           ⚠ &nbsp;{{ total_pages }} pages available — export limited to {{ pages_exported }} by your credit balance.
-          <a href="/accounts/buy/" style="color: oklch(72% 0.18 346); text-decoration: underline;">Buy more credits</a>
+          <a href="/accounts/buy/" style="color: oklch(72% 0.18 346); text-decoration: underline;" onclick="gtag('event', 'buy_credits_click', {location: 'export_truncated'})">Buy more credits</a>
         </p>
         {% endif %}
         <div class="success-line flex items-center justify-between mt-6 pt-5" style="border-top: 1px solid oklch(30% 0.025 277);">
@@ -47,7 +47,7 @@
         </p>
         <p class="text-xs" style="color: oklch(50% 0.025 277);">
           Your account has no credits remaining.
-          <a href="/accounts/buy/" style="color: oklch(72% 0.18 346); text-decoration: underline;">Buy credits</a>
+          <a href="/accounts/buy/" style="color: oklch(72% 0.18 346); text-decoration: underline;" onclick="gtag('event', 'buy_credits_click', {location: 'no_credits'})">Buy credits</a>
         </p>
       </div>
 
@@ -138,6 +138,12 @@
 
 <script>
   document.body.addEventListener("downloadReady", function () {
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'export_complete', {
+        pages_exported: {{ pages_exported|default:0 }},
+        credits_deducted: {{ credits_deducted|default:0 }},
+      });
+    }
     window.location.href = "/export/download/";
   });
 </script>
