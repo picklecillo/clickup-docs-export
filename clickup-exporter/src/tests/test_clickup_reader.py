@@ -9,7 +9,7 @@ def test_reader_default_params_ok():
     reader = ClickupReader(workspace_id=Config.workspace_id)
     reader.read_all_pages()
 
-    root_doc_pages = 1
+    simple_root_pages = 4
     leaf_pages = 6
     intermediate_pages = 6
-    assert len(reader.pages) == root_doc_pages + leaf_pages + intermediate_pages
+    assert len(reader.pages) == simple_root_pages + leaf_pages + intermediate_pages

@@ -9,7 +9,7 @@ def test_search_docs_hits_docs_endpoint(mock_get):
     client = ClickupAPIClient()
     client.search_docs(workspace_id="ws123")
     call_url = mock_get.call_args[0][0]
-    assert call_url.endswith("docs")
+    assert "/docs?" in call_url
 
 
 @patch("clickup_exporter.clickup.api_client.requests.get")

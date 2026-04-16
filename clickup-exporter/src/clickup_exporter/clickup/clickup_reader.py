@@ -1,3 +1,5 @@
+from os import path
+
 from clickup_exporter.clickup.api_client import ClickupAPIClient
 from clickup_exporter.clickup.pages import Page
 
@@ -25,14 +27,14 @@ class ClickupReader:
         return self.api_client.get_doc_pages(doc_id)
 
     def _get_nested_pages(self, doc, root_dir):
-        doc_path = f"{root_dir}{doc['id']}"
+        doc_path = path.join(root_dir, doc['id'])
 
         if "pages" in doc:
             for page in doc.get("pages", []):
-                self._get_nested_pages(page, root_dir=f"{doc_path}/")
+                self._get_nested_pages(page, root_dir=doc_path)
 
         page = Page.from_data(page_data=doc, parent_dir=root_dir)
-        self.pages[page.key] = page
+        self.pages[page.file_path] = page
 
     def read_all_pages(self):
         root_docs = self.get_root_docs()
@@ -41,7 +43,4 @@ class ClickupReader:
             root_doc_pages = self.api_client.get_doc_pages(doc["id"])
 
             for root_page in root_doc_pages:
-                self._get_nested_pages(root_page, root_dir="")
-
-            page = Page.from_data(page_data=doc, parent_dir="")
-            self.pages[page.key] = page
+                self._get_nested_pages(root_page, root_dir=doc["id"])

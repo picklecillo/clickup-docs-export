@@ -23,8 +23,8 @@ class Page:
         return Page(
             id=page_data["id"],
             key=f"{title_slug}_{page_data['id']}",
-            folder_path=path.join(parent_dir, page_data["id"]),
-            file_path=path.join(parent_dir, page_data["id"], page_data["id"]),
+            folder_path=parent_dir,
+            file_path=path.join(parent_dir, page_data["id"]),
             title=title,
             title_slug=title_slug,
             content=page_data.get("content", ""),

@@ -47,7 +47,7 @@ class ClickupAPIClient:
         if response.status_code == 500:
             raise FailedSearchException()
 
-        # TODO: go thru following result pages ("next_cursor" key)
+        # TODO: go thru following result pages ("cursor" key)
 
         return response.json()
 

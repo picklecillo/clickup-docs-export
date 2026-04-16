@@ -13,4 +13,4 @@ def test_writer_default_params_ok(tmp_path):
     writer = LocalWriter(root_dir=tmp_path)
     writer.write(reader.pages)
 
-    assert len(reader.pages) == 13
+    assert len(reader.pages) == 16

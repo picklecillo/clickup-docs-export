@@ -48,12 +48,12 @@ def test_from_data_missing_pages_defaults_to_empty_list():
 
 def test_from_data_folder_path():
     page = Page.from_data(make_page_data(id="p1"), parent_dir="root/dir/")
-    assert page.folder_path == "root/dir/p1"
+    assert page.folder_path == "root/dir/"
 
 
 def test_from_data_file_path():
     page = Page.from_data(make_page_data(id="p1"), parent_dir="root/")
-    assert page.file_path == "root/p1/p1"
+    assert page.file_path == "root/p1"
 
 
 def test_from_data_pages_list_is_preserved():

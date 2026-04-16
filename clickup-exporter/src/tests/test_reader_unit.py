@@ -35,7 +35,7 @@ def test_get_root_docs_returns_empty_list_on_empty_response():
 def test_get_nested_pages_adds_page():
     reader = make_reader()
     reader._get_nested_pages({"id": "p1", "name": "Page One"}, root_dir="")
-    assert "page_one_p1" in reader.pages
+    assert "p1" in reader.pages
 
 
 def test_get_nested_pages_recursively_adds_child_pages():
@@ -48,8 +48,8 @@ def test_get_nested_pages_recursively_adds_child_pages():
         },
         root_dir="",
     )
-    assert "parent_p1" in reader.pages
-    assert "child_p2" in reader.pages
+    assert "p1" in reader.pages
+    assert "p1/p2" in reader.pages
 
 
 def test_get_nested_pages_deep_nesting():
