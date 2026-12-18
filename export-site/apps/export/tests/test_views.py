@@ -1,12 +1,6 @@
 from unittest.mock import patch
 
-from django.contrib.auth import get_user_model
 from django.test import TestCase
-
-from apps.accounts.credits import grant_credits
-from apps.accounts.models import CreditTransaction
-
-User = get_user_model()
 
 FORM_WORKSPACE_ID = "12345678"
 FORM_API_TOKEN = "pk_form_token_that_is_at_least_forty_chars_long_xx"
@@ -15,13 +9,6 @@ ENV_API_TOKEN = "pk_env_token_that_must_never_be_used_in_web_mode_x"
 
 
 class ExportWidgetViewTests(TestCase):
-
-    def setUp(self):
-        self.user = User.objects.create_user(
-            username="export@test.com", email="export@test.com", password="pass"
-        )
-        grant_credits(self.user, 10, "signup", tx_type=CreditTransaction.TxType.SIGNUP_BONUS)
-        self.client.force_login(self.user)
 
     def _post(self, workspace_id=FORM_WORKSPACE_ID, api_token=FORM_API_TOKEN):
         return self.client.post(
@@ -86,10 +73,11 @@ class ExportWidgetViewTests(TestCase):
         self.assertNotEqual(captured["api_token"], ENV_API_TOKEN)
         self.assertEqual(captured["api_token"], FORM_API_TOKEN)
 
-    def test_unauthenticated_user_gets_auth_required(self):
-        self.client.logout()
-        response = self._post()
-        self.assertContains(response, b"authentication required", status_code=200)
+    def test_anonymous_user_can_export(self):
+        with patch("apps.export.views.export_command", return_value=("/tmp/fake.zip", 3, 3)) as mock_export:
+            response = self._post()
+        mock_export.assert_called_once()
+        self.assertContains(response, b"3 pages exported", status_code=200)
 
     def test_invalid_form_does_not_call_export(self):
         with patch("apps.export.views.export_command") as mock_export:
