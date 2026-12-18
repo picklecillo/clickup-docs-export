@@ -15,11 +15,10 @@ uv run export
 # WIP
 
 ## fix
-* [ ] only reading leaf pages D:
 
 ## tasks
 * [x] makefile
-* [ ] dir names and nested pages structure
+* [x] dir names and nested pages structure
 
 ## questions
 
