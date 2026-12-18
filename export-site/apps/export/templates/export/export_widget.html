@@ -1,7 +1,7 @@
 <div class="terminal-window">
   {% if export_done %}
     {% include "components/terminal_titlebar.html" with title="export.sh — done" %}
-  {% elif no_credits or auth_required or export_error %}
+  {% elif export_error %}
     {% include "components/terminal_titlebar.html" with title="export.sh — error" %}
   {% else %}
     {% include "components/terminal_titlebar.html" with title="export.sh" %}
@@ -20,15 +20,7 @@
         <p class="success-line" style="color: oklch(87% 0.22 148);">✓ &nbsp;archive created</p>
         <p class="success-line text-xs" style="color: oklch(50% 0.025 277); margin-top: 6px;">
           {{ pages_exported }} page{{ pages_exported|pluralize }} exported
-          &nbsp;·&nbsp; {{ credits_deducted }} credit{{ credits_deducted|pluralize }} used
-          &nbsp;·&nbsp; {{ credits_remaining }} remaining
         </p>
-        {% if truncated %}
-        <p class="success-line text-xs" style="color: oklch(83% 0.13 66); margin-top: 4px;">
-          ⚠ &nbsp;{{ total_pages }} pages available — export limited to {{ pages_exported }} by your credit balance.
-          <a href="/accounts/buy/" style="color: oklch(72% 0.18 346); text-decoration: underline;" onclick="gtag('event', 'buy_credits_click', {location: 'export_truncated'})">Buy more credits</a>
-        </p>
-        {% endif %}
         <div class="success-line flex items-center justify-between mt-6 pt-5" style="border-top: 1px solid oklch(30% 0.025 277);">
           <span class="text-xs tracking-widest" style="color: oklch(50% 0.025 277);">
             {{ workspace_id }}_export.zip
@@ -37,30 +29,6 @@
             ↓ &nbsp;download
           </a>
         </div>
-      </div>
-
-    {% elif no_credits %}
-
-      <div class="text-sm" style="line-height: 1.9;">
-        <p style="color: oklch(68% 0.2 24); font-size: 0.8rem; margin-bottom: 16px;">
-          ✗ &nbsp;insufficient credits
-        </p>
-        <p class="text-xs" style="color: oklch(50% 0.025 277);">
-          Your account has no credits remaining.
-          <a href="/accounts/buy/" style="color: oklch(72% 0.18 346); text-decoration: underline;" onclick="gtag('event', 'buy_credits_click', {location: 'no_credits'})">Buy credits</a>
-        </p>
-      </div>
-
-    {% elif auth_required %}
-
-      <div class="text-sm" style="line-height: 1.9;">
-        <p style="color: oklch(68% 0.2 24); font-size: 0.8rem; margin-bottom: 16px;">
-          ✗ &nbsp;authentication required
-        </p>
-        <p class="text-xs" style="color: oklch(50% 0.025 277);">
-          You must be logged in to export.
-          <a href="/accounts/login/" style="color: oklch(72% 0.18 346); text-decoration: underline;">Sign in</a>
-        </p>
       </div>
 
     {% elif export_error %}
@@ -141,7 +109,6 @@
     if (typeof gtag !== 'undefined') {
       gtag('event', 'export_complete', {
         pages_exported: {{ pages_exported|default:0 }},
-        credits_deducted: {{ credits_deducted|default:0 }},
       });
     }
     window.location.href = "/export/download/";

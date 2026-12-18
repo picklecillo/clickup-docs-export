@@ -11,13 +11,11 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
 from logging import config as logging_config
-import os
 from pathlib import Path
 
 import environ
 
 from .logging import LOGGING
-
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -42,7 +40,6 @@ INSTALLED_APPS = [
     "tailwind",
     "django.forms",
     "django_htmx",
-    "sesame",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -51,7 +48,6 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "apps.theme",
     "apps.export",
-    "apps.accounts",
 ]
 
 MIDDLEWARE = [
@@ -80,8 +76,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'apps.accounts.context_processors.user_credits',
-                'apps.accounts.context_processors.google_analytics',
+                'apps.export.context_processors.google_analytics',
             ],
         },
     },
@@ -155,62 +150,6 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Tailwind CSS
 TAILWIND_APP_NAME = "apps.theme"
 
-# ── Email ────────────────────────────────────────────────────────────────────
-
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = "smtp.resend.com"
-EMAIL_PORT = 465
-EMAIL_USE_SSL = True
-EMAIL_HOST_USER = "resend"
-EMAIL_HOST_PASSWORD = env("RESEND_API_KEY", default="")
-DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@example.com")
-
-# ── Authentication ───────────────────────────────────────────────────────────
-
-AUTHENTICATION_BACKENDS = [
-    "apps.accounts.backends.EmailBackend",
-    "sesame.backends.ModelBackend",
-    "django.contrib.auth.backends.ModelBackend",  # keeps /admin/ login working
-]
-
-LOGIN_URL = "/accounts/login/"
-LOGIN_REDIRECT_URL = "/"
-LOGOUT_REDIRECT_URL = "/"
-
-SESAME_MAX_AGE = 900  # 15-minute magic links
-SESAME_ONE_TIME = True  # Invalidate token after first use
-
-# ── Lemon Squeezy ────────────────────────────────────────────────────────────
-
-LEMON_SQUEEZY_WEBHOOK_SECRET = env("LEMON_SQUEEZY_WEBHOOK_SECRET", default="change-me")
-
 # ── Analytics ─────────────────────────────────────────────────────────────────
 
 GOOGLE_ANALYTICS_ID = env("GOOGLE_ANALYTICS_ID", default="")
-
-CREDIT_PACKAGES = [
-    {
-        "id": "starter",
-        "label": "Starter",
-        "credits": 20,
-        "price_usd": 5,
-        "variant_id": env("LS_VARIANT_STARTER", default=""),
-        "product_id": env("LS_PRODUCT_STARTER", default=""),
-    },
-    {
-        "id": "standard",
-        "label": "Standard",
-        "credits": 50,
-        "price_usd": 10,
-        "variant_id": env("LS_VARIANT_STANDARD", default=""),
-        "product_id": env("LS_PRODUCT_STANDARD", default=""),
-    },
-    {
-        "id": "pro",
-        "label": "Pro",
-        "credits": 120,
-        "price_usd": 20,
-        "variant_id": env("LS_VARIANT_PRO", default=""),
-        "product_id": env("LS_PRODUCT_PRO", default=""),
-    },
-]
