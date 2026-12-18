@@ -1,5 +1,11 @@
 # Export Clickup docs to markdown
 
+Live at [clickdocs.xyz](https://clickdocs.xyz).
+
+![clickdocs.xyz walkthrough: landing page, export form, register page](docs/media/clickdocs-walkthrough.gif)
+
+([MP4 version](docs/media/clickdocs-walkthrough.mp4))
+
 ```sh
 make install
 uv sync
